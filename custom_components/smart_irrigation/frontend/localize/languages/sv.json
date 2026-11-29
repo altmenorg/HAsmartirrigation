@@ -199,7 +199,7 @@
         "no-data": "Inga data har hämtats från vädertjänsten än."
       },
       "title": "Vädertjänst",
-      "description": "Här kan du byta vädertjänst utan att installera om integrationen. API-nyckeln kontrolleras och ändringen börjar gälla direkt.",
+      "description": "Visa och ändra den vädertjänst som används för att hämta väderdata, utan att behöva installera om integrationen. API-nyckeln valideras och ändringen träder i kraft omedelbart.",
       "labels": {
         "use-weather-service": "Använd en vädertjänst",
         "service": "Vädertjänst",
@@ -1171,7 +1171,7 @@
     "active_default": "Standard: klar till soluppgången",
     "active_hint": "Bara den valda utlösaren startar bevattningen, en gång om dagen. Standard startar så att alla zoner är klara till soluppgången. Med Ingen startar Smart Irrigation ingen bevattning.",
     "usage_before": "När en utlösare aktiveras sänder Smart Irrigation ut händelsen ",
-    "usage_after": " som du kan använda i en automation för att starta bevattningen. Händelsen innehåller trigger_name, trigger_type och offset_minutes, så att automationen kan reagera olika beroende på utlösare. Inställningarna för nederbörd och intervallet mellan bevattningarna gäller fortfarande. Om bevattningen hoppas över skickas ingen händelse.",
+    "usage_after": ". Reagera på det i en automatisering för att börja bevattna. Dess data innehåller `trigger_name`, `trigger_type` och `offset_minutes`, vilket gör det möjligt att skilja utlösarna åt. De dagar då bevattning hoppas över på grund av regn, eller under dagarna mellan bevattningstillfällena, genereras ingen händelse.",
     "add_trigger": "Lägg till utlösare",
     "edit_trigger": "Redigera utlösare",
     "delete_trigger": "Radera utlösare",
@@ -1617,7 +1617,7 @@
     "yesterday": "i går",
     "live_since": "Uppskattning baserad på mätvärden sedan {when}",
     "reasons": {
-      "precipitation": "regnprognos",
+      "precipitation": "förväntad nederbörd",
       "precipitation_amount": "regnprognos: {amount}",
       "days_between": "dagar mellan bevattningar",
       "rain_sensor": "regnsensor",
