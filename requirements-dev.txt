@@ -23,7 +23,7 @@ pre-commit>=4.7.0
 mypy==2.4.1
 
 # Documentation
-markdown>=3.11.3
+markdown>=3.11.4
 
 # Testing dependencies
 pytest
