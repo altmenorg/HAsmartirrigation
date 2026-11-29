@@ -324,7 +324,7 @@
           "calculate-note": "仅计算：Smart Irrigation 计算水量平衡和时长并发送开始事件，但不打开任何阀门。由你的自动化、Irrigation Unlimited 或控制器按这些时长浇水。",
           "confirm-off": "关闭 Smart Irrigation？正在进行的浇水会立即停止，在重新打开之前不会计算或浇水。",
           "confirm-calculate": "仅计算？Smart Irrigation 将不再打开阀门：正在进行的浇水会立即停止，此后由你的自动化按其时长浇水。",
-          "water-note": "计算并浇水：Smart Irrigation 计算每个区域需要多少水，并用它的程序自己打开阀门。每个程序按自己的时间表浇灌其步骤中的区域。"
+          "water-note": "计算并浇水：Smart Irrigation 计算每个区域需要多少水，并用它的程序自己打开阀门。每个程序按自己的时间表浇灌其步骤中的区域。除每日计算外，每次启动前还会根据最新天气重新计算各区域。"
         }
       },
       "title": "常规",

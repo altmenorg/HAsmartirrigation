@@ -324,7 +324,7 @@
           "calculate-note": "僅計算：Smart Irrigation 計算水量平衡和時長並傳送開始事件，但不打開任何閥門。由你的自動化、Irrigation Unlimited 或控制器按這些時長澆水。",
           "confirm-off": "要關閉 Smart Irrigation 嗎？正在澆水的項目會立即停止，在重新開啟之前不會進行任何計算或澆水。",
           "confirm-calculate": "僅計算？Smart Irrigation 將不再打開閥門：正在進行的澆水會立即停止，此後由你的自動化按其時長澆水。",
-          "water-note": "計算並澆水：Smart Irrigation 計算每個區域需要多少水，並用它的程式自行開啟閥門。每個程式依自己的排程澆灌其步驟中的區域。"
+          "water-note": "計算並澆水：Smart Irrigation 計算每個區域需要多少水，並用它的程式自行開啟閥門。每個程式依自己的排程澆灌其步驟中的區域。除每日計算外，每次啟動前還會依最新天氣重新計算各區域。"
         }
       },
       "title": "一般",

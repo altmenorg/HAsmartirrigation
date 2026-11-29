@@ -324,7 +324,7 @@
           "calculate-note": "Kun beregn: Smart Irrigation beregner vandbalancer og varigheder og sender sin starthændelse, men åbner ingen ventil. Din egen automatisering, Irrigation Unlimited eller din controller vander med de varigheder.",
           "confirm-off": "Slå Smart Irrigation fra? Det, der vander, stopper nu, og intet beregnes eller vandes, før den slås til igen.",
           "confirm-calculate": "Kun beregne? Smart Irrigation holder op med at åbne ventilerne: det, den vander, stopper nu, og fremover vander din egen automatisering med dens varigheder.",
-          "water-note": "Beregn og vand: Smart Irrigation beregner, hvad hver zone har brug for, og åbner selv ventilerne, med sine programmer. Hvert program vander zonerne i sine trin efter sine tidsplaner."
+          "water-note": "Beregn og vand: Smart Irrigation beregner, hvad hver zone har brug for, og åbner selv ventilerne, med sine programmer. Hvert program vander zonerne i sine trin efter sine tidsplaner. Ud over den daglige beregning beregnes zonerne igen lige før hver start, med det nyeste vejr."
         }
       },
       "title": "Generelt",

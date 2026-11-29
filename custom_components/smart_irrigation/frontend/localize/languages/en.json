@@ -324,7 +324,7 @@
           "calculate-note": "Calculating only: Smart Irrigation works out the water balances and the durations and fires its start event, but opens no valve. Your own automation, Irrigation Unlimited or your controller does the watering with those durations.",
           "confirm-off": "Switch Smart Irrigation off? Whatever is watering stops now, and nothing is calculated or watered until it is switched on again.",
           "confirm-calculate": "Calculate only? Smart Irrigation stops opening the valves: whatever it is watering stops now, and from now on your own automation does the watering with its durations.",
-          "water-note": "Calculating and watering: Smart Irrigation works out what each zone needs and opens the valves itself, with its programs. Each program waters the zones of its steps at its schedules."
+          "water-note": "Calculating and watering: Smart Irrigation works out what each zone needs and opens the valves itself, with its programs. Each program waters the zones of its steps at its schedules. On top of the daily calculation, the zones are calculated again just before each start, with the latest weather."
         }
       },
       "title": "General",

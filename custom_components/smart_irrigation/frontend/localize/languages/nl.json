@@ -324,7 +324,7 @@
           "calculate-note": "Alleen berekenen: Smart Irrigation berekent waterbalansen en duren en stuurt zijn startevent, maar opent geen klep. Je eigen automatisering, Irrigation Unlimited of je controller beregent met die duren.",
           "confirm-off": "Smart Irrigation uitschakelen? Wat nu beregent stopt meteen, en er wordt niets berekend of beregend tot het weer ingeschakeld wordt.",
           "confirm-calculate": "Alleen berekenen? Smart Irrigation opent geen kleppen meer: wat het beregent stopt nu, en voortaan beregent je eigen automatisering met zijn duren.",
-          "water-note": "Berekenen en bewateren: Smart Irrigation berekent wat elke zone nodig heeft en opent de kleppen zelf, met zijn programma's. Elk programma bewatert de zones van zijn stappen op zijn schema's."
+          "water-note": "Berekenen en bewateren: Smart Irrigation berekent wat elke zone nodig heeft en opent de kleppen zelf, met zijn programma's. Elk programma bewatert de zones van zijn stappen op zijn schema's. Naast de dagelijkse berekening worden de zones vlak voor elke start opnieuw berekend, met het meest recente weer."
         }
       },
       "title": "Algemeen",

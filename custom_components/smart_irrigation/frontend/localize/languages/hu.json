@@ -324,7 +324,7 @@
           "calculate-note": "Csak számol: a Smart Irrigation kiszámolja a vízmérlegeket és az időtartamokat, és elküldi az indítási eseményt, de egy szelepet sem nyit. A saját automatizálásod, az Irrigation Unlimited vagy a vezérlőd öntöz ezekkel az időkkel.",
           "confirm-off": "Kikapcsolod a Smart Irrigationt? Ami most öntöz, azonnal leáll, és semmi sem számolódik vagy öntöz, amíg újra be nem kapcsolod.",
           "confirm-calculate": "Csak számoljon? A Smart Irrigation nem nyit több szelepet: amit éppen öntöz, most leáll, és mostantól a saját automatizálásod öntöz az időtartamaival.",
-          "water-note": "Számolás és öntözés: a Smart Irrigation kiszámolja, mire van szüksége minden zónának, és maga nyitja a szelepeket, a programjaival. Minden program a lépései zónáit öntözi az ütemezései szerint."
+          "water-note": "Számolás és öntözés: a Smart Irrigation kiszámolja, mire van szüksége minden zónának, és maga nyitja a szelepeket, a programjaival. Minden program a lépései zónáit öntözi az ütemezései szerint. A napi számításon felül a zónák minden indítás előtt közvetlenül újra kiszámítódnak, a legfrissebb időjárással."
         }
       },
       "title": "Általános",

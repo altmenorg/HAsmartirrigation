@@ -324,7 +324,7 @@
           "calculate-note": "Calcul seulement : Smart Irrigation calcule les bilans hydriques et les durées et envoie son événement de départ, mais n'ouvre aucune vanne. Ton automatisation, Irrigation Unlimited ou ton contrôleur arrose avec ces durées.",
           "confirm-off": "Désactiver Smart Irrigation ? Tout arrosage en cours s'arrête maintenant, et rien n'est calculé ni arrosé jusqu'à sa réactivation.",
           "confirm-calculate": "Calculer seulement ? Smart Irrigation cesse d'ouvrir les vannes : ce qu'il arrose s'arrête maintenant, et c'est ton automatisation qui arrose désormais avec ses durées.",
-          "water-note": "Calculer et arroser : Smart Irrigation calcule ce dont chaque zone a besoin et ouvre lui-même les vannes, avec ses programmes. Chaque programme arrose les zones de ses étapes à ses horaires."
+          "water-note": "Calculer et arroser : Smart Irrigation calcule ce dont chaque zone a besoin et ouvre lui-même les vannes, avec ses programmes. Chaque programme arrose les zones de ses étapes à ses horaires. En plus du calcul quotidien, les zones sont recalculées juste avant chaque départ, avec la météo la plus récente."
         }
       },
       "title": "Général",

@@ -324,7 +324,7 @@
           "calculate-note": "Samo računanje: Smart Irrigation izračuna vodne bilance in trajanja ter pošlje začetni dogodek, a ne odpre nobenega ventila. Zaliva vaša avtomatizacija, Irrigation Unlimited ali vaš krmilnik s temi trajanji.",
           "confirm-off": "Izklopim Smart Irrigation? Zalivanje, ki poteka, se takoj ustavi, in nič se ne računa ali zaliva, dokler ga znova ne vklopiš.",
           "confirm-calculate": "Samo računati? Smart Irrigation preneha odpirati ventile: kar zaliva, se zdaj ustavi, odslej pa zaliva vaša avtomatizacija z njegovimi trajanji.",
-          "water-note": "Računaj in zalivaj: Smart Irrigation izračuna, kaj potrebuje vsako območje, in sam odpira ventile, s svojimi programi. Vsak program zaliva območja svojih korakov po svojih urnikih."
+          "water-note": "Računaj in zalivaj: Smart Irrigation izračuna, kaj potrebuje vsako območje, in sam odpira ventile, s svojimi programi. Vsak program zaliva območja svojih korakov po svojih urnikih. Poleg dnevnega izračuna se cone tik pred vsakim zagonom izračunajo znova, z najnovejšim vremenom."
         }
       },
       "title": "Splošno",

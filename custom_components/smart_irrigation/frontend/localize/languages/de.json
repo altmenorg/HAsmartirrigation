@@ -324,7 +324,7 @@
           "calculate-note": "Nur berechnen: Smart Irrigation berechnet Wasserbilanzen und Dauern und löst sein Startereignis aus, öffnet aber kein Ventil. Deine eigene Automatisierung, Irrigation Unlimited oder dein Controller bewässert mit diesen Dauern.",
           "confirm-off": "Smart Irrigation ausschalten? Was gerade bewässert, stoppt sofort, und bis zum Wiedereinschalten wird nichts berechnet oder bewässert.",
           "confirm-calculate": "Nur berechnen? Smart Irrigation öffnet keine Ventile mehr: was es gerade bewässert, stoppt jetzt, und ab jetzt bewässert deine eigene Automatisierung mit seinen Dauern.",
-          "water-note": "Berechnen und bewässern: Smart Irrigation berechnet, was jede Zone braucht, und öffnet die Ventile selbst, mit seinen Programmen. Jedes Programm bewässert die Zonen seiner Schritte zu seinen Zeitplänen."
+          "water-note": "Berechnen und bewässern: Smart Irrigation berechnet, was jede Zone braucht, und öffnet die Ventile selbst, mit seinen Programmen. Jedes Programm bewässert die Zonen seiner Schritte zu seinen Zeitplänen. Zusätzlich zur täglichen Berechnung werden die Zonen kurz vor jedem Start mit dem neuesten Wetter erneut berechnet."
         }
       },
       "title": "Allgemein",

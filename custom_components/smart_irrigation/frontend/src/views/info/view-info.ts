@@ -1574,10 +1574,15 @@ class SmartIrrigationViewInfo extends SubscribeMixin(LitElement) {
       .check-detail {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px 24px;
+        /* The figures of a check read as one line, "Now: 6.4 °C, Threshold:
+           2 °C", not as columns with a wide blank between them (#1059). */
+        gap: 4px 0.35em;
         margin-top: 4px;
         color: var(--secondary-text-color);
         font-size: 0.9em;
+      }
+      .check-detail > span:not(:last-child)::after {
+        content: ",";
       }
 
       /* state of one check, readable without relying on colour alone */

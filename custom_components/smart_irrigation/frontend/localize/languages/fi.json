@@ -324,7 +324,7 @@
           "calculate-note": "Vain laskenta: Smart Irrigation laskee vesitaseet ja kestot ja lähettää aloitustapahtumansa, mutta ei avaa venttiileitä. Oma automaatiosi, Irrigation Unlimited tai ohjaimesi kastelee näillä kestoilla.",
           "confirm-off": "Kytketäänkö Smart Irrigation pois päältä? Käynnissä oleva kastelu pysähtyy heti, eikä mitään lasketa tai kastella ennen kuin se kytketään taas päälle.",
           "confirm-calculate": "Vain laskenta? Smart Irrigation lopettaa venttiilien avaamisen: käynnissä oleva kastelu pysähtyy nyt, ja jatkossa oma automaatiosi kastelee sen kestoilla.",
-          "water-note": "Laske ja kastele: Smart Irrigation laskee, mitä kukin vyöhyke tarvitsee, ja avaa venttiilit itse ohjelmillaan. Jokainen ohjelma kastelee vaiheidensa vyöhykkeet aikataulujensa mukaan."
+          "water-note": "Laske ja kastele: Smart Irrigation laskee, mitä kukin vyöhyke tarvitsee, ja avaa venttiilit itse ohjelmillaan. Jokainen ohjelma kastelee vaiheidensa vyöhykkeet aikataulujensa mukaan. Päivittäisen laskennan lisäksi vyöhykkeet lasketaan uudelleen juuri ennen jokaista aloitusta uusimmalla säällä."
         }
       },
       "title": "Yleiset",

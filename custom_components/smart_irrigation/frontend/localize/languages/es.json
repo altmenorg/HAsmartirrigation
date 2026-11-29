@@ -324,7 +324,7 @@
           "calculate-note": "Solo calcular: Smart Irrigation calcula los balances hídricos y las duraciones y envía su evento de inicio, pero no abre ninguna válvula. Tu propia automatización, Irrigation Unlimited o tu controlador riega con esas duraciones.",
           "confirm-off": "¿Desactivar Smart Irrigation? Lo que esté regando se detiene ahora, y no se calcula ni se riega nada hasta que se vuelva a activar.",
           "confirm-calculate": "¿Solo calcular? Smart Irrigation deja de abrir las válvulas: lo que esté regando se detiene ahora y, a partir de ahora, tu propia automatización riega con sus duraciones.",
-          "water-note": "Calcular y regar: Smart Irrigation calcula lo que necesita cada zona y abre las válvulas él mismo, con sus programas. Cada programa riega las zonas de sus pasos en sus horarios."
+          "water-note": "Calcular y regar: Smart Irrigation calcula lo que necesita cada zona y abre las válvulas él mismo, con sus programas. Cada programa riega las zonas de sus pasos en sus horarios. Además del cálculo diario, las zonas se vuelven a calcular justo antes de cada inicio, con el tiempo más reciente."
         }
       },
       "title": "General",

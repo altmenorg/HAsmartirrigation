@@ -5288,6 +5288,14 @@ export class SmartIrrigationViewGeneral extends SubscribeMixin(LitElement) {
       }
       /* One tick list everywhere (days, checks, notifications): the
          browser's own box, centred on its text (#1059). */
+      /* On a phone the ticks go under their title: room under the last
+         row, as there is above the first, or they all but touch the line
+         below (#1059). */
+      @media (max-width: 600px) {
+        .setting-row:has(> .day-grid) {
+          padding-bottom: var(--si-space-3);
+        }
+      }
       .day-grid label,
       .check-row label {
         display: inline-flex;

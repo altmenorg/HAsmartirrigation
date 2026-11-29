@@ -324,7 +324,7 @@
           "calculate-note": "Jen počítat: Smart Irrigation počítá vodní bilance a doby a posílá startovní událost, ale neotevře žádný ventil. Zavlažuje vaše automatizace, Irrigation Unlimited nebo váš ovladač s těmito dobami.",
           "confirm-off": "Vypnout Smart Irrigation? Probíhající zalévání se hned zastaví a nic se nepočítá ani nezalévá, dokud se znovu nezapne.",
           "confirm-calculate": "Jen počítat? Smart Irrigation přestane otevírat ventily: co právě zavlažuje, se teď zastaví, a od teď zavlažuje vaše automatizace s jeho dobami.",
-          "water-note": "Počítat a zalévat: Smart Irrigation spočítá, co každá zóna potřebuje, a sám otevírá ventily, se svými programy. Každý program zalévá zóny svých kroků podle svých rozvrhů."
+          "water-note": "Počítat a zalévat: Smart Irrigation spočítá, co každá zóna potřebuje, a sám otevírá ventily, se svými programy. Každý program zalévá zóny svých kroků podle svých rozvrhů. Kromě denního výpočtu se zóny znovu vypočítají těsně před každým startem, s nejnovějším počasím."
         }
       },
       "title": "Obecné",
