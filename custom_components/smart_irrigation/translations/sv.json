@@ -408,7 +408,13 @@
     },
     "next_step": {
       "name": "Gå till nästa steg",
-      "description": "Avslutar bevattningen av zonerna i det aktuella programsteget och går vidare till nästa steg."
+      "description": "Avslutar bevattningen av zonerna i det aktuella programsteget och går vidare till nästa steg. Program med egna resurser kan köras sida vid sida: om ett program saknas, fortsätter alla andra program som körs.",
+      "fields": {
+        "program_id": {
+          "name": "Program",
+          "description": "id för programmet som ska gå vidare; tomt för varje program."
+        }
+      }
     },
     "suspend": {
       "name": "Gör uppehåll i bevattningen",
