@@ -1,6 +1,6 @@
 """Store constants."""
 
-VERSION = "v2026.11.2-rc2"
+VERSION = "v2026.12.0"
 NAME = "Smart Irrigation"
 MANUFACTURER = "@altmenorg"
 
