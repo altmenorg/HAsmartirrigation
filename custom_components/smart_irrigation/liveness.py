@@ -162,10 +162,12 @@ def _sources_of(hass: HomeAssistant, entity_id: str, state) -> list[str]:
         )
     except Exception:  # noqa: BLE001 - a registry hiccup is no reason to fail
         return []
-    option = AGGREGATE_OPTIONS.get(getattr(config_entry, "domain", None))
+    if config_entry is None:
+        return []
+    option = AGGREGATE_OPTIONS.get(str(config_entry.domain))
     if option is None:
         return []
-    members = (config_entry.options or {}).get(option)
+    members = config_entry.options.get(option)
     if not isinstance(members, (list, tuple)):
         return []
     return [m for m in members if isinstance(m, str) and m != entity_id]
@@ -179,15 +181,15 @@ def last_report(hass: HomeAssistant, entity_id: str, state) -> datetime | None:
     """
     if state is None:
         return None
-    stamps = [
+    found = [
         _as_utc(getattr(state, "last_reported", None))
         or _as_utc(getattr(state, "last_updated", None))
     ]
     for source in _sources_of(hass, entity_id, state):
         source_state = hass.states.get(source)
         if source_state is not None:
-            stamps.append(_as_utc(getattr(source_state, "last_reported", None)))
-    stamps = [s for s in stamps if s is not None]
+            found.append(_as_utc(getattr(source_state, "last_reported", None)))
+    stamps = [s for s in found if s is not None]
     return max(stamps) if stamps else None
 
 
