@@ -131,7 +131,7 @@ When a temperature, humidity, dew point, wind speed or pressure source of a sens
 
 - A **notice appears in Settings › Repairs**, one per sensor group, naming the silent sensors and since when. It disappears by itself when they report again.
 - The event `smart_irrigation_weather_stale` is fired once when a field goes silent, and `smart_irrigation_weather_recovered` once when it is back, so an automation can notify you. See the [output contract](usage-output-contract.md).
-- A sensor counts as reporting when its entity state was updated. A field read from the weather service counts as reporting when the group last received data from it successfully.
+- A sensor counts as reporting when it sent a reading, even an unchanged one. A Min/Max or group helper (an average of several sensors, for example) counts as reporting while any of its sensors does, since the helper itself only updates when its result changes. A field read from the weather service counts as reporting when the group last received data from it successfully.
 - Fields mapped to nothing or to a static value are not watched. After a restart of Home Assistant, a weather service is given the full 6 hours again before it can be called silent.
 
 ## Deleting a sensor group

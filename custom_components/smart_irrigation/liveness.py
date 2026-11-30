@@ -20,6 +20,7 @@ from datetime import datetime, timedelta
 
 import homeassistant.util.dt as dt_util
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.event import async_track_time_interval
 
@@ -136,6 +137,60 @@ def _as_utc(value) -> datetime | None:
     return dt_util.as_utc(value)
 
 
+# Helpers whose config entry lists the entities they are computed from, and
+# the option that holds the list.
+AGGREGATE_OPTIONS = {"min_max": "entity_ids", "group": "entities"}
+
+
+def _sources_of(hass: HomeAssistant, entity_id: str, state) -> list[str]:
+    """The entities a helper sensor is computed from, if it is one.
+
+    A Min/Max or group helper writes a new state only when its result changes:
+    sources that keep reporting the same values leave its own report time
+    behind (#1085). A group sensor lists its members in its ``entity_id``
+    attribute; a Min/Max helper only in its config entry's options.
+    """
+    members = (getattr(state, "attributes", None) or {}).get("entity_id")
+    if isinstance(members, (list, tuple)) and all(isinstance(m, str) for m in members):
+        return [m for m in members if m != entity_id]
+    try:
+        entry = er.async_get(hass).async_get(entity_id)
+        config_entry = (
+            hass.config_entries.async_get_entry(entry.config_entry_id)
+            if entry is not None and entry.config_entry_id
+            else None
+        )
+    except Exception:  # noqa: BLE001 - a registry hiccup is no reason to fail
+        return []
+    option = AGGREGATE_OPTIONS.get(getattr(config_entry, "domain", None))
+    if option is None:
+        return []
+    members = (config_entry.options or {}).get(option)
+    if not isinstance(members, (list, tuple)):
+        return []
+    return [m for m in members if isinstance(m, str) and m != entity_id]
+
+
+def last_report(hass: HomeAssistant, entity_id: str, state) -> datetime | None:
+    """When a mapped sensor last reported, as an aware UTC datetime.
+
+    For a helper that aggregates other sensors, the freshest report among the
+    helper and its sources: its value is still current while they report.
+    """
+    if state is None:
+        return None
+    stamps = [
+        _as_utc(getattr(state, "last_reported", None))
+        or _as_utc(getattr(state, "last_updated", None))
+    ]
+    for source in _sources_of(hass, entity_id, state):
+        source_state = hass.states.get(source)
+        if source_state is not None:
+            stamps.append(_as_utc(getattr(source_state, "last_reported", None)))
+    stamps = [s for s in stamps if s is not None]
+    return max(stamps) if stamps else None
+
+
 class WeatherLivenessMixin:
     """Per-group watch over the sensors a sensor group's fields come from."""
 
@@ -210,11 +265,7 @@ class WeatherLivenessMixin:
                 if not entity_id:
                     continue
                 state = self.hass.states.get(entity_id)
-                stamp = None
-                if state is not None:
-                    stamp = _as_utc(getattr(state, "last_reported", None)) or _as_utc(
-                        getattr(state, "last_updated", None)
-                    )
+                stamp = last_report(self.hass, entity_id, state)
                 # A state outlives a reload, so its own time is the truth; only
                 # an entity that is gone is counted from when watching began.
                 reports.append(

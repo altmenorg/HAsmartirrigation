@@ -84,7 +84,7 @@ from .helpers import (
 from .hourly_et import solar_elevation_sin
 from .leak_watch import LeakWatchMixin
 from .live_estimate import LiveEstimateMixin
-from .liveness import WeatherLivenessMixin
+from .liveness import WeatherLivenessMixin, last_report
 from .llm_api import async_sync_llm_api
 from .master_switch import irrigation_off, opens_valves
 from .observed_watering import ObservedWateringMixin
@@ -2451,14 +2451,15 @@ class SmartIrrigationCoordinator(
                 )
         return value
 
-    @staticmethod
-    def _is_stale(key, state) -> bool:
-        """Whether a sensor's state is too old to be a reading of the moment."""
+    def _is_stale(self, key, state, entity_id=None) -> bool:
+        """Whether a sensor's state is too old to be a reading of the moment.
+
+        A helper that aggregates other sensors counts as fresh while its
+        sources report (#1085).
+        """
         if key not in const.STALE_FIELDS or state is None:
             return False
-        stamp = getattr(state, "last_reported", None) or getattr(
-            state, "last_updated", None
-        )
+        stamp = last_report(self.hass, entity_id or "", state)
         if not isinstance(stamp, _datetime):
             return False
         age = dt_util.utcnow() - stamp
@@ -2483,7 +2484,9 @@ class SmartIrrigationCoordinator(
                 ):
                     # this mapping maps to a sensor, so retrieve its value from HA
                     state = self.hass.states.get(the_map.get(const.MAPPING_CONF_SENSOR))
-                    if state and self._is_stale(key, state):
+                    if state and self._is_stale(
+                        key, state, the_map.get(const.MAPPING_CONF_SENSOR)
+                    ):
                         _LOGGER.warning(
                             "Sensor %s has not reported for over %s hours; its "
                             "%s is left out of this reading",
