@@ -80,7 +80,7 @@
         "maximum-bucket-is": "Maksymalny bilans wodny wynosi",
         "drainage-rate-is": "Natężenie drenażu przy nasyceniu (bilans wodny na maksimum) wynosi",
         "current-drainage-is": "Bieżący drenaż jest obliczany jako",
-        "drainage-replayed": "Okres przeliczono godzina po godzinie, więc każdy deszcz odpływa dopiero od godziny, w której spadł. Odpływ w ciągu",
+        "drainage-replayed": "Okres przeliczono w krokach co pięć minut: deszcz, zużycie wody przez rośliny i odpływ następują po sobie tak, jak się zdarzyły. Odpływ w ciągu",
         "no-drainage": "Bieżący drenaż wynosi 0, ponieważ",
         "below-irrigation-threshold": "Deficyt nie osiągnął jeszcze progu nawadniania tej strefy, więc nawadnianie nie jest potrzebne i czas zostaje ustawiony na 0. Deficyt / próg:"
       }

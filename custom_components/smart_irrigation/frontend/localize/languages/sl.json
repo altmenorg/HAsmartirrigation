@@ -80,7 +80,7 @@
         "maximum-bucket-is": "Največja vodna bilanca je",
         "drainage-rate-is": "Hitrost drenaže pri nasičenih tleh (vodna bilanca na največji vrednosti) je",
         "current-drainage-is": "Trenutna drenaža je izračunana kot",
-        "drainage-replayed": "Obdobje je bilo ponovno preračunano uro za uro, tako da je vsak dež odtekal šele od ure, ko je padel. Drenaža v obdobju",
+        "drainage-replayed": "Obdobje je bilo ponovno preračunano v petminutnih korakih: dež, poraba rastlin in drenaža si sledijo, kot so se zgodili. Drenaža v obdobju",
         "no-drainage": "Trenutna drenaža je 0, ker",
         "below-irrigation-threshold": "Primanjkljaj še ni dosegel praga namakanja te cone, zato namakanje ni potrebno in trajanje je nastavljeno na 0. Primanjkljaj / prag:"
       }

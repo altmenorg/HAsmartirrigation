@@ -31,13 +31,13 @@ def _at(hour, minute=0):
     return DAY + timedelta(hours=hour, minutes=minute)
 
 
-def _history():
+def _history(missing=()):
     hours = range(25)
     return {
         "hourly": {
             "time": [int(_at(h).timestamp()) for h in hours],
             "precipitation": [
-                None if h == 3 else HOURLY_RAIN.get(h, 0.0) for h in hours
+                None if h in missing else HOURLY_RAIN.get(h, 0.0) for h in hours
             ],
         }
     }
@@ -60,8 +60,24 @@ def test_a_missing_interval_is_taken_as_15_minutes():
     assert current_precipitation_rate({"precipitation": 0.1}) == pytest.approx(0.4)
 
 
-def test_no_precipitation_is_a_rate_of_zero():
-    assert current_precipitation_rate({"precipitation": None, "interval": 900}) == 0
+def test_no_precipitation_figure_is_no_reading_rather_than_dry():
+    """Not reported is not "no rain" (#1077)."""
+    assert current_precipitation_rate({"precipitation": None, "interval": 900}) is None
+
+
+def test_a_missing_hour_in_the_window_leaves_the_sum_unread():
+    """The caller then falls back to the sampled rate (#1077)."""
+    client = _client()
+    with patch.object(OpenMeteoClient, "_request", return_value=_history((3,))):
+        assert client.get_precipitation_between(_at(0), _at(11)) is None
+        # The hole is not in this window, which reads as before.
+        assert client.get_precipitation_between(_at(4), _at(11)) == pytest.approx(6.5)
+
+
+def test_a_window_the_series_does_not_reach_is_unread():
+    client = _client()
+    with patch.object(OpenMeteoClient, "_request", return_value=_history()):
+        assert client.get_precipitation_between(_at(0), _at(30)) is None
 
 
 # --- the hourly history -----------------------------------------------------

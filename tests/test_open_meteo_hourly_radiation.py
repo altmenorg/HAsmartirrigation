@@ -77,13 +77,15 @@ def test_the_hours_of_the_window_are_the_ones_returned():
     ]
 
 
-def test_a_missing_hour_reads_as_no_sun_rather_than_breaking_the_series():
+def test_a_missing_hour_is_left_out_rather_than_read_as_night():
+    """No figure is not no sun (#1077): the hourly rows fill the gap."""
     client = _client()
     with patch.object(OpenMeteoClient, "_request", return_value=_history(missing=(8,))):
         series = client.get_hourly_radiation(_at(6), _at(10))
 
     # The value stamped 08:00 is missing: the hour that started at 07:00.
-    assert series[_at(7).timestamp()] == 0.0
+    assert _at(7).timestamp() not in series
+    assert _at(8).timestamp() in series
 
 
 def test_an_empty_window_asks_nothing():
@@ -225,17 +227,15 @@ def test_a_missing_hour_of_a_field_the_equation_needs_is_no_forecast():
         assert client.get_hourly_forecast(1) is None
 
 
-def test_a_missing_hour_of_sun_reads_as_night():
+def test_a_missing_hour_of_sun_leaves_the_forecast_unpriced():
+    """Like a missing temperature: no figure is not night (#1077)."""
     client = _client()
     with patch.object(
         OpenMeteoClient,
         "_request",
         return_value=_forecast_doc(missing="shortwave_radiation"),
     ):
-        series = client.get_hourly_forecast(1)
-
-    # The sun of the hour that starts at index 4 is the value stamped at index 5.
-    assert series[4]["solar_mj_h"] == 0.0
+        assert client.get_hourly_forecast(1) is None
 
 
 def test_a_failed_forecast_request_is_none():

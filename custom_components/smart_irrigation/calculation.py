@@ -44,7 +44,7 @@ from .water_balance import (
     drainage_over,
     rain_profile,
     rain_spans,
-    replay,
+    replay_window,
     sun_profile,
     time_profile,
 )
@@ -1740,8 +1740,12 @@ class CalculationMixin:
         self._hourly_solar_estimated = estimated_solar
         return result
 
-    async def _hourly_service_et(self, zone):
+    async def _hourly_service_et(self, zone, per_hour=None):
         """Reference ET the weather service quotes hour by hour, or None.
+
+        ``per_hour``, when a list, receives each hour of the window and its
+        millimetres, so the replay follows the service's own hours rather than
+        the sun's (#1075).
 
         ``(total_mm, hours)`` over the zone's window for a zone whose ET is
         provided by the weather service, when the hourly calculation is on and
@@ -1778,9 +1782,12 @@ class CalculationMixin:
         if fetch is None or since is None:
             return None
         now = datetime.now()
-        total = await self.hass.async_add_executor_job(fetch, since, now)
+        hours_of_et: list = []
+        total = await self.hass.async_add_executor_job(fetch, since, now, hours_of_et)
         if total is None:
             return None
+        if per_hour is not None:
+            per_hour.extend(hours_of_et)
         self._hourly_solar_estimated = False
         return (total, (now - since).total_seconds() / 3600)
 
@@ -2429,7 +2436,8 @@ class CalculationMixin:
         # sum does. Scaling it by the interval again would count it twice.
         hourly = None
         # The evapotranspiration of each hour of the window, when the hourly
-        # equation works it out: the replay of a rainy window follows it.
+        # equation works it out or the service quotes it (#1075): the replay
+        # of the window follows it.
         et_per_hour = []
         if m[const.MODULE_NAME] == "PyETO":
             hourly = await self._hourly_reference_et(
@@ -2466,7 +2474,7 @@ class CalculationMixin:
             if const.MAPPING_EVAPOTRANSPIRATION in weatherdata:
                 # The service's ET hour by hour when it keeps one, else the
                 # day's total spread over the window.
-                hourly = await self._hourly_service_et(zone)
+                hourly = await self._hourly_service_et(zone, per_hour=et_per_hour)
                 if hourly is not None:
                     delta = -hourly[0]
                 else:
@@ -2525,6 +2533,14 @@ class CalculationMixin:
             hour_multiplier,
         )
         et_part = delta * (1.0 if hourly is not None else hour_multiplier)
+        # The crop's demand before the soil limits it: the replay below draws
+        # on it step by step, at the stress of the bucket of each step (#1078).
+        et_unstressed = et_part
+        # Whether the soil's dryness limits the plants anywhere in the window:
+        # the bucket is lowest at the end of a dry window.
+        stress_applies = (
+            self._water_stress(zone, min(bucket, bucket + min(0.0, et_part))) < 1.0
+        )
         # A zone that knows what its soil holds stops drawing on it as freely
         # once the plants are past their allowed depletion (FAO-56 Ks).
         water_stress = self._water_stress(zone, bucket)
@@ -2562,11 +2578,16 @@ class CalculationMixin:
             drainage_rate = 0.0
         _LOGGER.debug("[calculate-module]: drainage_rate: %s", drainage_rate)
         hours = hour_multiplier * 24
-        # With rain in the window, the window is replayed hour by hour: the
-        # rain is only drained from the hour it fell, where one step added it
-        # at the start and drained it over the whole window (#783). Without
-        # rain the single step is the same balance, and is kept as it was.
-        replayed = precip > 0 and hours > 0
+        # The window is replayed in five-minute steps whenever the order of
+        # things changes the result. With rain, it is only drained from the
+        # hour it fell (#783). When the plants draw on a bucket above field
+        # capacity, what drains depends on how full it is while they dry it
+        # (#1074). And the plants draw less as the soil dries past its allowed
+        # depletion (#1078). A dry window that stays below field capacity and
+        # within the allowed depletion is one step, the same balance, and so
+        # is a fixed gain, which is no evapotranspiration to spread.
+        drains = drainage_rate > 0 and et_part < 0 and bucket > 0
+        replayed = hours > 0 and (precip > 0 or drains or stress_applies)
         drainage = 0
         if replayed:
             timing = weatherdata.get(const.MAPPING_DATA_RAIN_TIMING) or {}
@@ -2599,9 +2620,9 @@ class CalculationMixin:
                     getattr(self, "_effective_latitude", None),
                     getattr(self, "_effective_longitude", None),
                 )
-            newbucket, drainage, _peak = replay(
+            done = replay_window(
                 bucket,
-                et_part,
+                et_unstressed,
                 precip,
                 hours,
                 profile,
@@ -2610,7 +2631,14 @@ class CalculationMixin:
                 available_water,
                 et_profile=et_profile,
                 spans=spans,
+                stress=lambda level: self._water_stress(zone, level),
             )
+            newbucket, drainage = done.bucket, done.drainage
+            # The change of the window is what the plants actually drew, at
+            # the stress of each step, and the rain.
+            et_part = done.et
+            delta = et_part + precip
+            data[const.ZONE_DELTA] = delta
             _LOGGER.debug(
                 "[calculate-module]: replayed %.2f h in five-minute steps (%s, %s): "
                 "drainage %s",

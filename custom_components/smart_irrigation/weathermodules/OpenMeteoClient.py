@@ -123,9 +123,41 @@ def current_precipitation_rate(current):
     is 15 minutes, not an hour. Taken as an hourly amount it credited a quarter
     of the rain (#835), so it is scaled to the hour.
     """
-    amount = current.get("precipitation") or 0.0
+    amount = current.get("precipitation")
+    if amount is None:
+        # Not reported is not "no rain" (#1077): the field is left out.
+        return None
     interval = current.get("interval") or CURRENT_INTERVAL_SECONDS_DEFAULT
     return float(amount) * SECONDS_PER_HOUR / float(interval)
+
+
+def _value(amount):
+    """An hourly value as a float, or None when Open-Meteo has none (#1077)."""
+    return None if amount is None else float(amount)
+
+
+def hours_of_window(series, start_ts, end_ts, whole_hours=False):
+    """The ``(hour end, value)`` of every hour the window needs, or None.
+
+    Each value is the hour ending at its stamp. The hours needed are the ones
+    that overlap the window, or with ``whole_hours`` the ones that end inside
+    it. None when one of them is missing from the series or has no value: a
+    window read in part, or a hole read as zero, would pass for a complete
+    one, where the caller has a fallback for what it cannot read (#1077).
+    """
+    by_end = dict(series)
+    hour_end = math.floor(start_ts / SECONDS_PER_HOUR) * SECONDS_PER_HOUR
+    hour_end += SECONDS_PER_HOUR
+    last = (math.floor if whole_hours else math.ceil)(end_ts / SECONDS_PER_HOUR)
+    last *= SECONDS_PER_HOUR
+    out = []
+    while hour_end <= last:
+        value = by_end.get(hour_end)
+        if value is None:
+            return None
+        out.append((hour_end, value))
+        hour_end += SECONDS_PER_HOUR
+    return out
 
 
 class OpenMeteoClient:  # pylint: disable=invalid-name
@@ -353,7 +385,9 @@ class OpenMeteoClient:  # pylint: disable=invalid-name
             # wind is reported at 10 m; convert to 2 m for FAO-56
             parsed_data[MAPPING_WINDSPEED] = cur["wind_speed_10m"] * WIND_10M_TO_2M
             # the precipitation of the last 15 minutes, as a rate in mm/h
-            parsed_data[MAPPING_CURRENT_PRECIPITATION] = current_precipitation_rate(cur)
+            rate = current_precipitation_rate(cur)
+            if rate is not None:
+                parsed_data[MAPPING_CURRENT_PRECIPITATION] = rate
             # instantaneous shortwave radiation (W/m²) converted to MJ/m²/day
             if cur.get("shortwave_radiation") is not None:
                 parsed_data[MAPPING_SOLRAD] = (
@@ -447,9 +481,14 @@ class OpenMeteoClient:  # pylint: disable=invalid-name
         series = self._hourly_precipitation(start_ts)
         if series is None:
             return None
-        return float(
-            sum(amount for hour_end, amount in series if start_ts < hour_end <= end_ts)
-        )
+        hours = hours_of_window(series, start_ts, end_ts, whole_hours=True)
+        if hours is None:
+            _LOGGER.debug(
+                "Open-Meteo's hourly rain does not cover the window; the sampled "
+                "rate is used instead"
+            )
+            return None
+        return float(sum(amount for _, amount in hours))
 
     def get_hourly_radiation(self, start, end):
         """The sun of each hour between two moments, in MJ/m2/h, or None.
@@ -520,11 +559,14 @@ class OpenMeteoClient:  # pylint: disable=invalid-name
             hourly = doc["hourly"]
             # The stamp is the end of the hour averaged: the hour starts an
             # hour earlier.
+            # An hour without a value is left out, not read as night (#1077):
+            # the hourly rows then find the gap and fill it their own way.
             series = [
-                (float(stamp) - SECONDS_PER_HOUR, float(watts or 0.0))
+                (float(stamp) - SECONDS_PER_HOUR, float(watts))
                 for stamp, watts in zip(
-                    hourly["time"], hourly["shortwave_radiation"], strict=False
+                    hourly["time"], hourly["shortwave_radiation"], strict=True
                 )
+                if watts is not None
             ]
         except (KeyError, TypeError, ValueError, requests.RequestException) as ex:
             _LOGGER.warning("Error reading hourly radiation from Open-Meteo: %s", ex)
@@ -616,7 +658,11 @@ class OpenMeteoClient:  # pylint: disable=invalid-name
                 # next one, and keeps its own.
                 sun = hourly["shortwave_radiation"]
                 watts = sun[index + 1] if index + 1 < len(sun) else sun[index]
-                row["solar_mj_h"] = float(watts or 0.0) * SECONDS_PER_HOUR / 1_000_000
+                if watts is None:
+                    # No figure is not no sun (#1077): like a missing
+                    # temperature, the forecast cannot be priced.
+                    return None
+                row["solar_mj_h"] = float(watts) * SECONDS_PER_HOUR / 1_000_000
                 pressure = hourly.get("surface_pressure", [None] * len(stamps))[index]
                 if pressure is not None:
                     row["pressure_hpa"] = float(pressure)
@@ -666,9 +712,9 @@ class OpenMeteoClient:  # pylint: disable=invalid-name
                 return None
             hourly = doc["hourly"]
             series = [
-                (float(hour_end), float(amount or 0.0))
+                (float(hour_end), _value(amount))
                 for hour_end, amount in zip(
-                    hourly["time"], hourly["precipitation"], strict=False
+                    hourly["time"], hourly["precipitation"], strict=True
                 )
             ]
         except (KeyError, TypeError, ValueError, requests.RequestException) as ex:
@@ -824,10 +870,13 @@ class OpenMeteoClient:  # pylint: disable=invalid-name
         if end_ts <= start_ts:
             return 0.0
         series = self._hourly_rain_ahead()
-        if not series or series[-1][0] < end_ts:
+        if not series:
+            return None
+        hours = hours_of_window(series, start_ts, end_ts)
+        if hours is None:
             return None
         total = 0.0
-        for hour_end, expected in series:
+        for hour_end, expected in hours:
             overlap = min(end_ts, hour_end) - max(start_ts, hour_end - SECONDS_PER_HOUR)
             if overlap > 0:
                 total += expected * overlap / SECONDS_PER_HOUR
@@ -860,9 +909,14 @@ class OpenMeteoClient:  # pylint: disable=invalid-name
             probabilities = hourly.get("precipitation_probability") or []
             series = []
             for index, (hour_end, amount) in enumerate(
-                zip(hourly["time"], hourly["precipitation"], strict=False)
+                zip(hourly["time"], hourly["precipitation"], strict=True)
             ):
-                millimetres = float(amount or 0.0)
+                if amount is None:
+                    # An hour the forecast has no figure for is unknown, not
+                    # dry (#1077): a window that needs it reads as None.
+                    series.append((float(hour_end), None))
+                    continue
+                millimetres = float(amount)
                 probability = (
                     probabilities[index] if index < len(probabilities) else None
                 )
@@ -878,7 +932,7 @@ class OpenMeteoClient:  # pylint: disable=invalid-name
         self._rain_ahead_fetched_at = now
         return series
 
-    def get_hourly_et0(self, start, end):
+    def get_hourly_et0(self, start, end, per_hour=None):
         """The reference ET Open-Meteo quotes between two moments, in mm, or None.
 
         Summed from its hourly ``et0_fao_evapotranspiration``, where each value
@@ -890,8 +944,13 @@ class OpenMeteoClient:  # pylint: disable=invalid-name
         This is what lets a zone whose ET is *provided* follow the day: the
         daily total spread evenly over the elapsed time falls at a constant
         rate, night included. ``start`` and ``end`` are datetimes; naive ones
-        are local time. None means the history could not be read, and the
-        caller keeps the daily figure rather than invent an hour's ET.
+        are local time. None means the history could not be read, or misses
+        an hour of the window, and the caller keeps the daily figure rather
+        than invent an hour's ET (#1077).
+
+        ``per_hour``, when a list, receives each hour's part of the window as
+        ``(moment, mm)``, so the water balance follows the service's own hours
+        (#1075).
         """
         try:
             start_ts = start.timestamp()
@@ -903,11 +962,27 @@ class OpenMeteoClient:  # pylint: disable=invalid-name
         series = self._hourly_et0(start_ts)
         if series is None:
             return None
+        hours = hours_of_window(series, start_ts, end_ts)
+        if hours is None:
+            _LOGGER.debug(
+                "Open-Meteo's hourly ET0 does not cover the window; the daily "
+                "figure is used instead"
+            )
+            return None
         total = 0.0
-        for hour_end, amount in series:
-            overlap = min(end_ts, hour_end) - max(start_ts, hour_end - SECONDS_PER_HOUR)
+        parts = []
+        for hour_end, amount in hours:
+            begins = max(start_ts, hour_end - SECONDS_PER_HOUR)
+            overlap = min(end_ts, hour_end) - begins
             if overlap > 0:
-                total += amount * overlap / SECONDS_PER_HOUR
+                part = amount * overlap / SECONDS_PER_HOUR
+                total += part
+                middle = datetime.datetime.fromtimestamp(
+                    begins + overlap / 2, tz=datetime.UTC
+                )
+                parts.append((middle, part))
+        if per_hour is not None:
+            per_hour.extend(parts)
         return total
 
     def _hourly_et0(self, since_ts):
@@ -938,9 +1013,9 @@ class OpenMeteoClient:  # pylint: disable=invalid-name
                 return None
             hourly = doc["hourly"]
             series = [
-                (float(hour_end), float(amount or 0.0))
+                (float(hour_end), _value(amount))
                 for hour_end, amount in zip(
-                    hourly["time"], hourly["et0_fao_evapotranspiration"], strict=False
+                    hourly["time"], hourly["et0_fao_evapotranspiration"], strict=True
                 )
             ]
         except (KeyError, TypeError, ValueError, requests.RequestException) as ex:

@@ -27,7 +27,9 @@ The functions are pure, so they can be tested without Home Assistant.
 from __future__ import annotations
 
 import math
+from collections.abc import Callable
 from datetime import datetime, timedelta
+from typing import NamedTuple
 
 import homeassistant.util.dt as dt_util
 
@@ -235,6 +237,17 @@ def sun_profile(
     return [weight / total for weight in weights]
 
 
+class Replayed(NamedTuple):
+    """What a replay of the window ends with."""
+
+    bucket: float
+    drainage: float
+    peak: float | None
+    # The evapotranspiration actually drawn, after the water stress of each
+    # step: what the window's change is made of, with the rain.
+    et: float
+
+
 def replay(
     bucket: float,
     et_mm: float,
@@ -246,7 +259,36 @@ def replay(
     available_water: float | None = None,
     et_profile: list[float] | None = None,
     spans: list[tuple[float, float, float]] | None = None,
-) -> tuple[float, float, float]:
+) -> tuple[float, float, float | None]:
+    """``replay_window`` without the stress, as ``(bucket, drainage, peak)``."""
+    done = replay_window(
+        bucket,
+        et_mm,
+        rain_mm,
+        hours,
+        profile,
+        maximum_bucket,
+        drainage_rate,
+        available_water,
+        et_profile=et_profile,
+        spans=spans,
+    )
+    return done.bucket, done.drainage, done.peak
+
+
+def replay_window(
+    bucket: float,
+    et_mm: float,
+    rain_mm: float,
+    hours: float,
+    profile: list[float] | None,
+    maximum_bucket: float | None,
+    drainage_rate: float,
+    available_water: float | None = None,
+    et_profile: list[float] | None = None,
+    spans: list[tuple[float, float, float]] | None = None,
+    stress: Callable[[float], float] | None = None,
+) -> Replayed:
     """The bucket at the end of the window, replayed in steps of five minutes.
 
     ``et_mm`` is the evapotranspiration part of the window's change (negative
@@ -260,9 +302,14 @@ def replay(
       the maximum bucket (what goes above it runs off);
     - what is above field capacity drains for that step.
 
-    Returns ``(bucket, drainage, peak)``: the bucket at the end, the total that
-    drained, and the highest the bucket reached before draining, which says
-    whether any drainage could apply at all.
+    ``stress``, when given, is the water stress coefficient (FAO-56 Ks) of a
+    bucket: each step's drying is scaled by the Ks of the bucket at that step,
+    so the plants draw less as the soil dries within the window and more again
+    after rain (#1078). ``et_mm`` is then the unstressed figure.
+
+    Returns the bucket at the end, the total that drained, the highest the
+    bucket reached before draining (which says whether any drainage could apply
+    at all) and the evapotranspiration actually drawn.
     """
     slots = hour_slots(hours)
     if not slots:
@@ -275,6 +322,7 @@ def replay(
         et_profile = even
     timed = sum(weight for _, _, weight in spans) if spans else 0.0
     drained_total = 0.0
+    et_total = 0.0
     peak = None
     hour_start = 0.0
     for index, (length, share, et_share) in enumerate(
@@ -291,7 +339,11 @@ def replay(
                 )
             else:
                 rain = rain_mm * share / steps
-            bucket = bucket + et_mm * et_share / steps + rain
+            et_step = et_mm * et_share / steps
+            if stress is not None and et_step < 0:
+                et_step *= stress(bucket)
+            et_total += et_step
+            bucket = bucket + et_step + rain
             if available_water and available_water > 0 and bucket < -available_water:
                 bucket = -float(available_water)
             if maximum_bucket is not None and bucket > maximum_bucket:
@@ -305,4 +357,4 @@ def replay(
                 drained_total += drained
                 bucket -= drained
         hour_start += length
-    return bucket, drained_total, peak
+    return Replayed(bucket, drained_total, peak, et_total)

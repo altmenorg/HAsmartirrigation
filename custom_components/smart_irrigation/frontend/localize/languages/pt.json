@@ -80,7 +80,7 @@
         "maximum-bucket-is": "O balanço hídrico máximo é",
         "drainage-rate-is": "A taxa de drenagem quando saturado (balanço hídrico no máximo) é",
         "current-drainage-is": "A drenagem atual é calculada como",
-        "drainage-replayed": "O período foi recalculado hora a hora, pelo que cada chuva só drena a partir da hora em que caiu. Drenagem em",
+        "drainage-replayed": "O período foi recalculado em passos de cinco minutos: a chuva, o consumo das plantas e a drenagem sucedem-se como aconteceram. Drenagem em",
         "no-drainage": "A drenagem atual é 0 porque",
         "below-irrigation-threshold": "O défice ainda não atingiu o limite de rega desta zona, por isso não é necessária rega e a duração é posta a 0. Défice / limite:"
       }

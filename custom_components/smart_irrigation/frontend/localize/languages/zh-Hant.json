@@ -80,7 +80,7 @@
         "maximum-bucket-is": "最大水量平衡為",
         "drainage-rate-is": "飽和時（水量平衡達最大值）的排水率為",
         "current-drainage-is": "目前排水量的計算方式為",
-        "drainage-replayed": "此時間範圍已逐小時重新模擬，因此每次降雨只會從降下的那一小時開始排水。排水量為",
+        "drainage-replayed": "此時間範圍已按五分鐘步長重新模擬：降雨、植物耗水與排水依實際發生的先後順序計算。排水量為",
         "no-drainage": "目前排水量為 0，因為",
         "below-irrigation-threshold": "缺水量尚未達到此區域的灑水閾值，因此不需要灑水，時間長度設為 0。缺水量／閾值："
       }

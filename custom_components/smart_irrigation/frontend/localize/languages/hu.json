@@ -80,7 +80,7 @@
         "maximum-bucket-is": "A maximális vízmérleg",
         "drainage-rate-is": "A vízelvezetési sebesség telített állapotban (a vízmérleg maximumon)",
         "current-drainage-is": "Az aktuális elvezetés a következőképpen kerül kiszámításra",
-        "drainage-replayed": "Az időszakot óránként újraszámoltuk, így minden eső csak attól az órától szivárog el, amikor esett. Elszivárgás",
+        "drainage-replayed": "Az időszakot ötperces lépésekben újraszámoltuk: az eső, a növények vízfelhasználása és az elszivárgás úgy követi egymást, ahogy történt. Elszivárgás",
         "no-drainage": "Az aktuális elvezetés 0, mert",
         "below-irrigation-threshold": "A hiány még nem érte el ennek a zónának az öntözési küszöbét, így öntözésre nincs szükség, és az idő 0-ra áll. Hiány / küszöb:"
       }

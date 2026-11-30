@@ -78,7 +78,7 @@ def test_the_fallback_wrapper_asks_open_meteo():
     wrapper = SolarRadiationFallbackClient(Mock(), 47.0, 19.0, 100)
     wrapper._fallback.get_hourly_et0 = Mock(return_value=1.5)
     assert wrapper.get_hourly_et0(_at(6), _at(9)) == 1.5
-    wrapper._fallback.get_hourly_et0.assert_called_once_with(_at(6), _at(9))
+    wrapper._fallback.get_hourly_et0.assert_called_once_with(_at(6), _at(9), None)
 
 
 def _group(et_source=const.MAPPING_CONF_SOURCE_WEATHER_SERVICE):

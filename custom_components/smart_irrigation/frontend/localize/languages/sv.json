@@ -80,7 +80,7 @@
         "maximum-bucket-is": "Den maximala vattenbalansen är",
         "drainage-rate-is": "När marken är mättad och vattenbalansen har nått sitt högsta värde är dräneringshastigheten",
         "current-drainage-is": "Aktuell dränering beräknas som",
-        "drainage-replayed": "Perioden beräknades timme för timme. Dräneringen av regnvattnet räknas därför först från den timme då regnet föll. Sammanlagd dränering under",
+        "drainage-replayed": "Perioden beräknades om i steg om fem minuter: regn, växternas förbrukning och dränering följer på varandra som de skedde. Sammanlagd dränering under",
         "no-drainage": "Aktuell dränering är 0 eftersom",
         "below-irrigation-threshold": "Vattenunderskottet har ännu inte nått zonens bevattningströskel. Ingen bevattning behövs och bevattningstiden sätts till 0. Underskott / tröskel:"
       }

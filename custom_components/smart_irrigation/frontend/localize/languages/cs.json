@@ -80,7 +80,7 @@
         "maximum-bucket-is": "Maximální vodní bilance je",
         "drainage-rate-is": "Rychlost odvodnění při nasycení (vodní bilance na maximu) je",
         "current-drainage-is": "Aktuální odvodnění se vypočítá jako",
-        "drainage-replayed": "Období bylo přepočítáno hodinu po hodině, takže každý déšť odtéká až od hodiny, kdy spadl. Odtok za",
+        "drainage-replayed": "Období bylo přepočítáno po pěti minutách: déšť, spotřeba rostlin a odtok jdou po sobě tak, jak nastaly. Odtok za",
         "no-drainage": "Aktuální odvodnění je 0, protože",
         "below-irrigation-threshold": "Deficit ještě nedosáhl prahu zavlažování této zóny, takže zavlažování není potřeba a doba se nastaví na 0. Deficit / prah:"
       }
