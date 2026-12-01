@@ -100,8 +100,12 @@ async def _unload(hass: HomeAssistant, entry) -> None:
     "fixture", ["storage_v2026_10_10.json", "storage_v2026_11_1.json"]
 )
 async def test_an_install_that_watered_moves_over_once_and_keeps_its_moment(
-    hass: HomeAssistant, hass_storage, fixture, caplog
+    hass: HomeAssistant, hass_storage, fixture, caplog, freezer
 ):
+    # A fixed day: the fixtures were stored on 14 November, and read weeks
+    # later their stale weather planned a run so long that its start had gone
+    # by, so it was caught up at once instead of armed (failed on 1 December).
+    freezer.move_to("2026-11-23 12:00:00+00:00")
     caplog.set_level(logging.INFO, logger="custom_components.smart_irrigation")
     entry, coordinator = await _set_up(hass, hass_storage, _stored(fixture))
     config = coordinator.store.config
