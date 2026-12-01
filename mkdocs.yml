@@ -20,15 +20,6 @@ validation:
   unrecognized_links: warn
   anchors: warn
 
-# Leftovers of the Jekyll site, kept for now but not part of the build.
-exclude_docs: |
-  _config.yml
-  _data/
-  _includes/
-  _layouts/
-  _sass/
-  assets/css/
-
 theme:
   name: material
   language: en
