@@ -556,7 +556,9 @@ class WateringControlMixin:
         through the configuration update, as a save from the panel does, so the
         schedules are armed again at once. Returns True when something changed.
         """
-        config = self.store.config
+        # The coordinator this mixin is part of.
+        owner = cast(Any, self)
+        config = owner.store.config
         if getattr(config, const.CONF_FULL_CONTROLLER, False) is not True:
             _LOGGER.warning(
                 "Nothing changed: Smart Irrigation is not set to Calculate and water"
@@ -589,7 +591,7 @@ class WateringControlMixin:
                 target[key] = changes[key]
         if target == before:
             return False
-        await self.async_update_config({const.CONF_PROGRAMS: programs})
+        await owner.async_update_config({const.CONF_PROGRAMS: programs})
         _LOGGER.info("Schedule %s/%s changed: %s", program_id, schedule_id, changes)
         return True
 
