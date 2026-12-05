@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "更改时间表的开始时间",
+      "description": "更改程序中某个时间表的开始：固定时间，或太阳事件加偏移。其日期、天气检查等其余设置保持不变，时间表会立即重新安排。",
+      "fields": {
+        "program_id": {
+          "name": "程序",
+          "description": "程序的 ID。"
+        },
+        "schedule_id": {
+          "name": "时间表",
+          "description": "时间表的 ID，如程序中所示。"
+        },
+        "time": {
+          "name": "时间",
+          "description": "在此时间开始。不可与太阳事件同时使用。"
+        },
+        "event": {
+          "name": "太阳事件",
+          "description": "按太阳而不是时钟开始。不可与时间同时使用。"
+        },
+        "offset_minutes": {
+          "name": "偏移",
+          "description": "太阳事件之后的分钟数，为负数时表示之前。"
+        },
+        "azimuth": {
+          "name": "太阳方位角",
+          "description": "事件为方位角时，太阳相对正北的方位（度）。"
+        }
+      }
+    },
     "stop_watering": {
       "name": "停止浇水",
       "description": "立即停止浇水。Smart Irrigation 打开的每个阀门都会关闭，每个区域计入其已提供的水量，程序和仍在等待的区域都会结束。如果选择了区域，则只停止这些区域。"

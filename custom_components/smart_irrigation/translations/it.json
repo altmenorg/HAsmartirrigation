@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "Cambia l'avvio di una pianificazione",
+      "description": "Cambia l'avvio di una pianificazione di un programma: un orario, oppure un evento solare con uno scostamento. Giorni, controlli meteo e il resto restano, e le pianificazioni vengono riarmate subito.",
+      "fields": {
+        "program_id": {
+          "name": "Programma",
+          "description": "L'id del programma."
+        },
+        "schedule_id": {
+          "name": "Pianificazione",
+          "description": "L'id della pianificazione, come mostrato nel programma."
+        },
+        "time": {
+          "name": "Orario",
+          "description": "Avvia a quest'ora. Non con un evento solare."
+        },
+        "event": {
+          "name": "Evento solare",
+          "description": "Segui il sole invece dell'orologio. Non con un orario."
+        },
+        "offset_minutes": {
+          "name": "Scostamento",
+          "description": "Minuti dopo l'evento solare, o prima se negativo."
+        },
+        "azimuth": {
+          "name": "Azimut del sole",
+          "description": "Con l'evento azimut, la direzione del sole in gradi dal nord."
+        }
+      }
+    },
     "stop_watering": {
       "name": "Ferma l'irrigazione",
       "description": "Ferma subito l'irrigazione. Ogni valvola aperta da Smart Irrigation viene chiusa, ogni zona viene accreditata dell'acqua erogata, e i programmi e le zone ancora in attesa vengono terminati. Con zone scelte, vengono fermate solo quelle."

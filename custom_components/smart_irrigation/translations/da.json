@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "Skift starten på en tidsplan",
+      "description": "Skifter starten på en tidsplan i et program: et klokkeslæt, eller en solbegivenhed med en forskydning. Dage, vejrtjek og resten bevares, og tidsplanerne sættes op igen med det samme.",
+      "fields": {
+        "program_id": {
+          "name": "Program",
+          "description": "Programmets id."
+        },
+        "schedule_id": {
+          "name": "Tidsplan",
+          "description": "Tidsplanens id, som vist i programmet."
+        },
+        "time": {
+          "name": "Tidspunkt",
+          "description": "Start på dette klokkeslæt. Ikke sammen med en solbegivenhed."
+        },
+        "event": {
+          "name": "Solbegivenhed",
+          "description": "Følg solen i stedet for uret. Ikke sammen med et tidspunkt."
+        },
+        "offset_minutes": {
+          "name": "Forskydning",
+          "description": "Minutter efter solbegivenheden, eller før den, hvis negativ."
+        },
+        "azimuth": {
+          "name": "Solens azimut",
+          "description": "Med begivenheden azimut solens retning i grader fra nord."
+        }
+      }
+    },
     "stop_watering": {
       "name": "Stop vanding",
       "description": "Stop vandingen nu. Hver ventil, Smart Irrigation har åbnet, lukkes, hver zone godskrives for det vand, den fik, og programmerne og de zoner, der stadig venter, afsluttes. Med valgte zoner stoppes kun de."

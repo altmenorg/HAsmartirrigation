@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "變更排程的開始時間",
+      "description": "變更程式中某個排程的開始：固定時間，或太陽事件加偏移。其日期、天氣檢查等其餘設定保持不變，排程會立即重新安排。",
+      "fields": {
+        "program_id": {
+          "name": "程式",
+          "description": "程式的 ID。"
+        },
+        "schedule_id": {
+          "name": "排程",
+          "description": "排程的 ID，如程式中所示。"
+        },
+        "time": {
+          "name": "時間",
+          "description": "在此時間開始。不可與太陽事件同時使用。"
+        },
+        "event": {
+          "name": "太陽事件",
+          "description": "依太陽而非時鐘開始。不可與時間同時使用。"
+        },
+        "offset_minutes": {
+          "name": "偏移",
+          "description": "太陽事件之後的分鐘數，負數表示之前。"
+        },
+        "azimuth": {
+          "name": "太陽方位角",
+          "description": "事件為方位角時，太陽相對正北的方位（度）。"
+        }
+      }
+    },
     "stop_watering": {
       "name": "停止澆水",
       "description": "立即停止澆水。Smart Irrigation 開啟的所有閥門都會關閉，各區域會計入已送出的水量，程式與仍在等待的區域也會結束。若已選擇區域，則只停止這些區域。"

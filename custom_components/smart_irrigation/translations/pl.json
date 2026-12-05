@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "Zmień początek harmonogramu",
+      "description": "Zmienia początek jednego harmonogramu programu: godzinę albo zdarzenie słoneczne z przesunięciem. Dni, sprawdzanie pogody i reszta zostają, a harmonogramy są od razu ustawiane na nowo.",
+      "fields": {
+        "program_id": {
+          "name": "Program",
+          "description": "Identyfikator programu."
+        },
+        "schedule_id": {
+          "name": "Harmonogram",
+          "description": "Identyfikator harmonogramu, jak w programie."
+        },
+        "time": {
+          "name": "Godzina",
+          "description": "Zacznij o tej godzinie. Nie ze zdarzeniem słonecznym."
+        },
+        "event": {
+          "name": "Zdarzenie słoneczne",
+          "description": "Kieruj się słońcem zamiast zegarem. Nie z godziną."
+        },
+        "offset_minutes": {
+          "name": "Przesunięcie",
+          "description": "Minuty po zdarzeniu słonecznym, lub przed nim, gdy ujemne."
+        },
+        "azimuth": {
+          "name": "Azymut słońca",
+          "description": "Przy zdarzeniu azymut kierunek słońca w stopniach od północy."
+        }
+      }
+    },
     "stop_watering": {
       "name": "Zatrzymaj podlewanie",
       "description": "Zatrzymaj podlewanie teraz. Każdy zawór otwarty przez Smart Irrigation zostaje zamknięty, każda strefa jest zaliczona za dostarczoną wodę, a programy i strefy, które jeszcze czekają, zostają zakończone. Po wybraniu stref zatrzymywane są tylko one."

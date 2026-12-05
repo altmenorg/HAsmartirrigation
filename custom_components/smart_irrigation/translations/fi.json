@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "Muuta aikataulun alkua",
+      "description": "Muuttaa ohjelman yhden aikataulun alkua: kellonaika tai auringon tapahtuma ja siirto. Päivät, säätarkistukset ja muu säilyvät, ja aikataulut asetetaan heti uudelleen.",
+      "fields": {
+        "program_id": {
+          "name": "Ohjelma",
+          "description": "Ohjelman tunnus."
+        },
+        "schedule_id": {
+          "name": "Aikataulu",
+          "description": "Aikataulun tunnus, kuten ohjelmassa näkyy."
+        },
+        "time": {
+          "name": "Aika",
+          "description": "Aloita tähän kellonaikaan. Ei auringon tapahtuman kanssa."
+        },
+        "event": {
+          "name": "Auringon tapahtuma",
+          "description": "Seuraa aurinkoa kellon sijaan. Ei kellonajan kanssa."
+        },
+        "offset_minutes": {
+          "name": "Siirto",
+          "description": "Minuutteja auringon tapahtuman jälkeen, tai ennen sitä, jos negatiivinen."
+        },
+        "azimuth": {
+          "name": "Auringon atsimuutti",
+          "description": "Atsimuuttitapahtumassa auringon suunta asteina pohjoisesta."
+        }
+      }
+    },
     "stop_watering": {
       "name": "Pysäytä kastelu",
       "description": "Pysäytä kastelu nyt. Jokainen Smart Irrigationin avaama venttiili suljetaan, jokaiselle vyöhykkeelle hyvitetään sen antama vesi, ja ohjelmat sekä vielä odottavat vyöhykkeet päätetään. Jos vyöhykkeitä on valittu, vain ne pysäytetään."

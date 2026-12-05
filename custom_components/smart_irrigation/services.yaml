@@ -254,6 +254,62 @@ set_schedule_enabled:
       description: On to enable it, off to disable it.
       selector:
         boolean:
+set_schedule:
+  name: Change when a schedule starts
+  description: >-
+    Change the start of one schedule of a program: a clock time, or a sun
+    event and an offset. Its days, weather checks and the rest are kept, and
+    the schedules are armed again at once.
+  fields:
+    program_id:
+      name: Program
+      required: true
+      example: evening
+      description: The id of the program.
+      selector:
+        text:
+    schedule_id:
+      name: Schedule
+      required: true
+      example: schedule_1
+      description: The id of the schedule, as shown in the program.
+      selector:
+        text:
+    time:
+      name: Time
+      required: false
+      example: "06:30"
+      description: Start at this time of day. Not with a sun event.
+      selector:
+        time:
+    event:
+      name: Sun event
+      required: false
+      description: Follow the sun instead of the clock. Not with a time.
+      selector:
+        select:
+          options:
+            - sunrise
+            - sunset
+            - azimuth
+    offset_minutes:
+      name: Offset
+      required: false
+      description: Minutes after the sun event, or before it when negative.
+      selector:
+        number:
+          min: -720
+          max: 720
+          unit_of_measurement: min
+    azimuth:
+      name: Bearing of the sun
+      required: false
+      description: With the event azimuth, the sun's bearing in degrees from north.
+      selector:
+        number:
+          min: 0
+          max: 360
+          unit_of_measurement: "°"
 stop_watering:
   name: Stop watering
   description: >-

@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "Changer le départ d'un horaire",
+      "description": "Change le départ d'un horaire d'un programme : une heure, ou un événement solaire et un décalage. Ses jours, ses conditions météo et le reste sont gardés, et les horaires sont réarmés aussitôt.",
+      "fields": {
+        "program_id": {
+          "name": "Programme",
+          "description": "L'identifiant du programme."
+        },
+        "schedule_id": {
+          "name": "Horaire",
+          "description": "L'identifiant de l'horaire, tel qu'il apparaît dans le programme."
+        },
+        "time": {
+          "name": "Heure",
+          "description": "Démarrer à cette heure. Pas avec un événement solaire."
+        },
+        "event": {
+          "name": "Événement solaire",
+          "description": "Suivre le soleil plutôt que l'horloge. Pas avec une heure."
+        },
+        "offset_minutes": {
+          "name": "Décalage",
+          "description": "Minutes après l'événement solaire, ou avant s'il est négatif."
+        },
+        "azimuth": {
+          "name": "Azimut du soleil",
+          "description": "Avec l'événement azimut, la direction du soleil en degrés depuis le nord."
+        }
+      }
+    },
     "stop_watering": {
       "name": "Arrêter l'arrosage",
       "description": "Arrêter l'arrosage maintenant. Chaque vanne ouverte par Smart Irrigation est fermée, chaque zone est créditée de l'eau qu'elle a reçue, et les programmes ainsi que les zones encore en attente sont terminés. Avec des zones choisies, seules celles-ci sont arrêtées."

@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "Start eines Zeitplans ändern",
+      "description": "Ändert den Start eines Zeitplans eines Programms: eine Uhrzeit oder ein Sonnenereignis mit Versatz. Tage, Wetterprüfungen und alles andere bleiben, und die Zeitpläne werden sofort neu gesetzt.",
+      "fields": {
+        "program_id": {
+          "name": "Programm",
+          "description": "Die ID des Programms."
+        },
+        "schedule_id": {
+          "name": "Zeitplan",
+          "description": "Die ID des Zeitplans, wie im Programm angezeigt."
+        },
+        "time": {
+          "name": "Uhrzeit",
+          "description": "Zu dieser Uhrzeit starten. Nicht mit einem Sonnenereignis."
+        },
+        "event": {
+          "name": "Sonnenereignis",
+          "description": "Der Sonne statt der Uhr folgen. Nicht mit einer Uhrzeit."
+        },
+        "offset_minutes": {
+          "name": "Versatz",
+          "description": "Minuten nach dem Sonnenereignis, oder davor, wenn negativ."
+        },
+        "azimuth": {
+          "name": "Sonnenazimut",
+          "description": "Beim Ereignis Azimut die Richtung der Sonne in Grad ab Norden."
+        }
+      }
+    },
     "stop_watering": {
       "name": "Bewässerung stoppen",
       "description": "Stoppt die Bewässerung sofort. Jedes Ventil, das Smart Irrigation geöffnet hat, wird geschlossen, jeder Zone wird das gebrachte Wasser gutgeschrieben, und die Programme und die noch wartenden Zonen werden beendet. Mit gewählten Zonen werden nur diese gestoppt."

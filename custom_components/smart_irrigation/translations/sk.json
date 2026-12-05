@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "Zmeniť začiatok rozvrhu",
+      "description": "Zmení začiatok jedného rozvrhu programu: čas, alebo slnečnú udalosť s posunom. Dni, kontroly počasia a ostatné zostanú a rozvrhy sa hneď znova nastavia.",
+      "fields": {
+        "program_id": {
+          "name": "Program",
+          "description": "ID programu."
+        },
+        "schedule_id": {
+          "name": "Rozvrh",
+          "description": "ID rozvrhu, ako je uvedené v programe."
+        },
+        "time": {
+          "name": "Čas",
+          "description": "Začať v tento čas. Nie so slnečnou udalosťou."
+        },
+        "event": {
+          "name": "Slnečná udalosť",
+          "description": "Riadiť sa slnkom namiesto hodín. Nie s časom."
+        },
+        "offset_minutes": {
+          "name": "Posun",
+          "description": "Minúty po slnečnej udalosti, alebo pred ňou, ak je záporný."
+        },
+        "azimuth": {
+          "name": "Azimut slnka",
+          "description": "Pri udalosti azimut smer slnka v stupňoch od severu."
+        }
+      }
+    },
     "stop_watering": {
       "name": "Zastaviť zavlažovanie",
       "description": "Zastavte zavlažovanie teraz. Každý ventil, ktorý Smart Irrigation otvorila, sa zatvorí, každej zóne sa pripíše voda, ktorú dodala, a programy aj zóny, ktoré ešte čakajú, sa ukončia. So zvolenými zónami sa zastavia len tie."

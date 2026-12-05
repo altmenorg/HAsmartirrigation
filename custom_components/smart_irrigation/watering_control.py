@@ -33,6 +33,7 @@ from homeassistant.helpers import config_validation as cv
 from . import const
 from .master_switch import watering_off
 from .programs import find_program, set_schedules_enabled
+from .schedules import SCHEDULE_TYPE_SUN, SCHEDULE_TYPE_TIME
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -134,6 +135,24 @@ SET_SCHEDULE_ENABLED_SCHEMA = vol.Schema(
         vol.Required(const.ATTR_PROGRAM_ID): cv.string,
         vol.Required(const.ATTR_SCHEDULE_ID): cv.string,
         vol.Required(const.ATTR_ENABLED): cv.boolean,
+    },
+    extra=vol.ALLOW_EXTRA,
+)
+SET_SCHEDULE_SCHEMA = vol.Schema(
+    {
+        vol.Required(const.ATTR_PROGRAM_ID): cv.string,
+        vol.Required(const.ATTR_SCHEDULE_ID): cv.string,
+        # A clock time, "HH:MM" (seconds, as a time selector sends them, are
+        # dropped): the schedule starts at that time.
+        vol.Optional(const.SCHEDULE_TIME): cv.string,
+        # Or a sun event: the schedule follows the sun.
+        vol.Optional(const.SCHEDULE_EVENT): vol.In(("sunrise", "sunset", "azimuth")),
+        vol.Optional(const.SCHEDULE_OFFSET_MINUTES): vol.All(
+            vol.Coerce(int), vol.Range(min=-720, max=720)
+        ),
+        vol.Optional(const.SCHEDULE_AZIMUTH): vol.All(
+            vol.Coerce(float), vol.Range(min=0, max=360)
+        ),
     },
     extra=vol.ALLOW_EXTRA,
 )
@@ -525,6 +544,53 @@ class WateringControlMixin:
             ident,
             "enabled" if enabled else "disabled",
         )
+        return True
+
+    async def async_set_schedule(self, program_id, schedule_id, changes: dict) -> bool:
+        """Change when one schedule of a program starts (#1089).
+
+        ``changes`` holds what the action was given: ``time`` makes it a
+        schedule at that clock time, ``event`` one that follows the sun, and
+        ``offset_minutes`` or ``azimuth`` change those alone. Everything else
+        about the schedule (days, weather, anchor) is kept. The change goes
+        through the configuration update, as a save from the panel does, so the
+        schedules are armed again at once. Returns True when something changed.
+        """
+        config = self.store.config
+        if getattr(config, const.CONF_FULL_CONTROLLER, False) is not True:
+            _LOGGER.warning(
+                "Nothing changed: Smart Irrigation is not set to Calculate and water"
+            )
+            return False
+        programs = copy.deepcopy(getattr(config, const.CONF_PROGRAMS, None) or [])
+        program = find_program(programs, program_id)
+        target = next(
+            (
+                s
+                for s in (program or {}).get(const.PROGRAM_SCHEDULES) or []
+                if isinstance(s, dict) and s.get(const.SCHEDULE_ID) == schedule_id
+            ),
+            None,
+        )
+        if target is None:
+            _LOGGER.warning(
+                "Schedule %s does not exist in program %s", schedule_id, program_id
+            )
+            return False
+        before = dict(target)
+        if changes.get(const.SCHEDULE_TIME) is not None:
+            target[const.SCHEDULE_TYPE] = SCHEDULE_TYPE_TIME
+            target[const.SCHEDULE_TIME] = changes[const.SCHEDULE_TIME]
+        if changes.get(const.SCHEDULE_EVENT) is not None:
+            target[const.SCHEDULE_TYPE] = SCHEDULE_TYPE_SUN
+            target[const.SCHEDULE_EVENT] = changes[const.SCHEDULE_EVENT]
+        for key in (const.SCHEDULE_OFFSET_MINUTES, const.SCHEDULE_AZIMUTH):
+            if changes.get(key) is not None:
+                target[key] = changes[key]
+        if target == before:
+            return False
+        await self.async_update_config({const.CONF_PROGRAMS: programs})
+        _LOGGER.info("Schedule %s/%s changed: %s", program_id, schedule_id, changes)
         return True
 
     # --- water a zone now ---------------------------------------------------------------

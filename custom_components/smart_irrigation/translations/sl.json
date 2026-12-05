@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "Spremeni začetek urnika",
+      "description": "Spremeni začetek enega urnika programa: uro ali sončni dogodek z zamikom. Dnevi, preverjanja vremena in ostalo ostanejo, urniki pa se takoj znova nastavijo.",
+      "fields": {
+        "program_id": {
+          "name": "Program",
+          "description": "ID programa."
+        },
+        "schedule_id": {
+          "name": "Urnik",
+          "description": "ID urnika, kot je prikazan v programu."
+        },
+        "time": {
+          "name": "Ura",
+          "description": "Začni ob tej uri. Ne s sončnim dogodkom."
+        },
+        "event": {
+          "name": "Sončni dogodek",
+          "description": "Sledi soncu namesto uri. Ne z uro."
+        },
+        "offset_minutes": {
+          "name": "Zamik",
+          "description": "Minute po sončnem dogodku, ali pred njim, če je negativen."
+        },
+        "azimuth": {
+          "name": "Azimut sonca",
+          "description": "Pri dogodku azimut smer sonca v stopinjah od severa."
+        }
+      }
+    },
     "stop_watering": {
       "name": "Ustavi zalivanje",
       "description": "Takoj ustavi zalivanje. Vsak ventil, ki ga je odprl Smart Irrigation, se zapre, vsaki coni se prišteje voda, ki jo je dovedla, programi in cone, ki še čakajo, pa se končajo. Če izbereš cone, se ustavijo samo te."

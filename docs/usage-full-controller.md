@@ -316,6 +316,7 @@ The Programs card: each program's header row has its actions as icons, beside it
 | `smart_irrigation.water_zone` | Waters a zone for a number of seconds of water, or for its calculated duration. With `mode: queue` (default) it takes its turn like everything else; with `mode: replace` it first stops what is running and waiting. With several zones, only the first replaces, the others follow it. A zone you suspended is watered anyway: asking for it by hand overrides the suspension. |
 | `smart_irrigation.stop_program` | Stops one program: if it runs, its open zones close the normal way and are credited for what they delivered, and no further step starts; if it waits for its turn, it is taken out of the queue. An unknown id does nothing. |
 | `smart_irrigation.set_step_enabled`, `set_schedule_enabled` | Switch one of a program's steps (`step_id`) or one of its schedules (`schedule_id`) on or off (`enabled`), as the panel does (`set_program_enabled` is [deprecated](#no-main-program)): the schedules are armed again and the panel refreshes. With Calculate only nothing changes; an unknown program, step or schedule id is refused with an error. |
+| `smart_irrigation.set_schedule` | Changes when one schedule of a program (`program_id`, `schedule_id`) starts: `time` (`HH:MM`) makes it start at that time of day, `event` (`sunrise`, `sunset` or `azimuth`) makes it follow the sun, with `offset_minutes` (-720 to 720) and, for `azimuth`, the sun's bearing (`azimuth`). An offset or a bearing can be changed alone. Not a time and an event together. The schedule's days, weather checks and the rest are kept, and the schedules are armed again at once. With Calculate only nothing changes; an unknown program or schedule id, or a time that cannot be read, is refused with an error. See [the start time from a dashboard](#the-start-time-from-a-dashboard). |
 | `smart_irrigation.pause_watering` | Closes the open valves and holds everything, the zones waiting included. The clock stops: what was delivered is credited and, after the resume, the part of the pass still owed is watered. A pause that is not lifted ends by itself after an hour (or the `minutes` given). |
 | `smart_irrigation.resume_watering` | Goes on from where the pause stopped. |
 | `smart_irrigation.next_step` | Ends the zones of the step a program is on, and lets it go on. With overlapping steps, it ends every step that is open. Programs on supplies of their own water side by side: `program_id` moves only that one on, and without it every program that is running moves on. |
@@ -323,6 +324,30 @@ The Programs card: each program's header row has its actions as icons, beside it
 | `smart_irrigation.suspend` | Keeps a zone or a program from watering for some hours or until a date. Zero hours lifts it. Hours are limited to 8760, a date that cannot be read is refused (it never lifts a suspension), and an unknown program id is ignored. |
 | `smart_irrigation.adjust_program` | Makes a program water longer or shorter for a while (Irrigation Unlimited's `adjust_time`): a `percent` (0 to 1000) of every step's water, and/or `seconds` added to it, for `hours` (1 to 8760) or until reset. It replaces the previous adjustment instead of adding to it, applies to the runs that start after it is set (not to the one under way), survives a restart, and `reset: true` clears it. Refused with Calculate only, and for an unknown program id. The program's sensor shows it in the `adjustment` attribute. |
 | `smart_irrigation.use_measured_throughput` | Takes the flow a zone's meter measured as its throughput. The measurement is advice and is never applied on its own. |
+
+### The start time from a dashboard
+
+A schedule's start is set in the panel, and `set_schedule` sets it from anywhere
+else: a dashboard, an automation, a voice assistant. With a time helper on a
+dashboard, say for each household sharing one Home Assistant, an automation hands
+its value to the schedule whenever it changes:
+
+```yaml
+alias: Garden of flat 3 starts at the time on the dashboard
+triggers:
+  - trigger: state
+    entity_id: input_datetime.flat_3_watering_time
+actions:
+  - action: smart_irrigation.set_schedule
+    data:
+      program_id: flat_3
+      schedule_id: schedule_1
+      time: "{{ states('input_datetime.flat_3_watering_time') }}"
+```
+
+The ids are those of the program and of its schedule, as the panel shows them.
+To follow the sun instead, give `event: sunrise` (or `sunset`) and an
+`offset_minutes`.
 
 ## Seeing what is going on
 

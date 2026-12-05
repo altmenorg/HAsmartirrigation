@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "Ändra starten för ett schema",
+      "description": "Ändrar starten för ett schema i ett program: en klocktid, eller en solhändelse med en förskjutning. Dagar, väderkontroller och resten behålls, och schemana läggs upp igen direkt.",
+      "fields": {
+        "program_id": {
+          "name": "Program",
+          "description": "Programmets id."
+        },
+        "schedule_id": {
+          "name": "Schema",
+          "description": "Schemats id, som det visas i programmet."
+        },
+        "time": {
+          "name": "Tid",
+          "description": "Starta vid denna tid. Inte tillsammans med en solhändelse."
+        },
+        "event": {
+          "name": "Solhändelse",
+          "description": "Följ solen i stället för klockan. Inte tillsammans med en tid."
+        },
+        "offset_minutes": {
+          "name": "Förskjutning",
+          "description": "Minuter efter solhändelsen, eller före om negativ."
+        },
+        "azimuth": {
+          "name": "Solens azimut",
+          "description": "Med händelsen azimut solens riktning i grader från norr."
+        }
+      }
+    },
     "stop_watering": {
       "name": "Stoppa bevattningen",
       "description": "Stoppar pågående bevattning. Alla ventiler som Smart Irrigation har öppnat stängs och det vatten varje zon har fått räknas in i vattenbalansen. Program och zoner som väntar i kön avbryts också. Om du väljer zoner stoppas bara dessa."

@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "Alterar o início de um horário",
+      "description": "Altera o início de um horário de um programa: uma hora, ou um evento solar e um desvio. Os dias, as verificações do tempo e o resto mantêm-se, e os horários são rearmados de imediato.",
+      "fields": {
+        "program_id": {
+          "name": "Programa",
+          "description": "O id do programa."
+        },
+        "schedule_id": {
+          "name": "Horário",
+          "description": "O id do horário, tal como aparece no programa."
+        },
+        "time": {
+          "name": "Hora",
+          "description": "Começar a esta hora. Não com um evento solar."
+        },
+        "event": {
+          "name": "Evento solar",
+          "description": "Seguir o sol em vez do relógio. Não com uma hora."
+        },
+        "offset_minutes": {
+          "name": "Desvio",
+          "description": "Minutos depois do evento solar, ou antes se for negativo."
+        },
+        "azimuth": {
+          "name": "Azimute do sol",
+          "description": "Com o evento azimute, a direção do sol em graus a partir do norte."
+        }
+      }
+    },
     "stop_watering": {
       "name": "Parar a rega",
       "description": "Parar a rega agora. Todas as válvulas que o Smart Irrigation abriu são fechadas, cada zona é creditada pela água que forneceu, e os programas e as zonas ainda em espera são terminados. Com zonas escolhidas, só essas são paradas."

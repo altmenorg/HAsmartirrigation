@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "Change when a schedule starts",
+      "description": "Change the start of one schedule of a program: a clock time, or a sun event and an offset. Its days, weather checks and the rest are kept, and the schedules are armed again at once.",
+      "fields": {
+        "program_id": {
+          "name": "Program",
+          "description": "The id of the program."
+        },
+        "schedule_id": {
+          "name": "Schedule",
+          "description": "The id of the schedule, as shown in the program."
+        },
+        "time": {
+          "name": "Time",
+          "description": "Start at this time of day. Not with a sun event."
+        },
+        "event": {
+          "name": "Sun event",
+          "description": "Follow the sun instead of the clock. Not with a time."
+        },
+        "offset_minutes": {
+          "name": "Offset",
+          "description": "Minutes after the sun event, or before it when negative."
+        },
+        "azimuth": {
+          "name": "Bearing of the sun",
+          "description": "With the event azimuth, the sun's bearing in degrees from north."
+        }
+      }
+    },
     "stop_watering": {
       "name": "Stop watering",
       "description": "Stop the watering now. Every valve Smart Irrigation opened is closed, each zone is credited for the water it delivered, and the programs and the zones still waiting are ended. With zones chosen, only those are stopped."

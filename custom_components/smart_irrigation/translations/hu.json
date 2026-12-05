@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "Ütemezés kezdésének módosítása",
+      "description": "Módosítja egy program egyik ütemezésének kezdését: egy időpont, vagy egy napesemény eltolással. A napok, az időjárás-ellenőrzések és a többi megmarad, és az ütemezések azonnal újra élesednek.",
+      "fields": {
+        "program_id": {
+          "name": "Program",
+          "description": "A program azonosítója."
+        },
+        "schedule_id": {
+          "name": "Ütemezés",
+          "description": "Az ütemezés azonosítója, ahogy a programban látható."
+        },
+        "time": {
+          "name": "Időpont",
+          "description": "Ebben az időpontban induljon. Napeseménnyel nem."
+        },
+        "event": {
+          "name": "Napesemény",
+          "description": "Az óra helyett a napot kövesse. Időponttal nem."
+        },
+        "offset_minutes": {
+          "name": "Eltolás",
+          "description": "Percek a napesemény után, vagy előtte, ha negatív."
+        },
+        "azimuth": {
+          "name": "A nap azimutja",
+          "description": "Az azimut eseménynél a nap iránya fokban, északtól mérve."
+        }
+      }
+    },
     "stop_watering": {
       "name": "Öntözés leállítása",
       "description": "Az öntözés azonnali leállítása. Minden szelep, amelyet a Smart Irrigation nyitott ki, bezárul, minden zónának jóváíródik a kijuttatott víz, és a programok, valamint a még várakozó zónák befejeződnek. Ha zónák vannak kiválasztva, csak azok állnak le."

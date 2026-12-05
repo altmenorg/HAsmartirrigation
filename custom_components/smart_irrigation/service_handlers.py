@@ -33,6 +33,26 @@ from .watering_control import (
 _LOGGER = logging.getLogger(__name__)
 
 
+def clock_time(value) -> str:
+    """A time of day as a schedule stores it, "HH:MM", or a refusal.
+
+    A time selector sends "HH:MM:SS"; the seconds are dropped. Anything else is
+    refused rather than stored, since the schedule would read it as 06:00.
+    """
+    parts = str(value).strip().split(":")
+    try:
+        if len(parts) not in (2, 3):
+            raise ValueError
+        hours, minutes = int(parts[0]), int(parts[1])
+        if len(parts) == 3:
+            int(parts[2])
+        if not (0 <= hours <= 23 and 0 <= minutes <= 59):
+            raise ValueError
+    except ValueError:
+        raise ServiceValidationError(f"{value} is not a time of day (HH:MM)") from None
+    return f"{hours:02d}:{minutes:02d}"
+
+
 def _summarize_calculations(results):
     """Build a JSON-serializable summary of calculation results per zone.
 
@@ -431,6 +451,31 @@ class ServiceHandlersMixin(ProgramAdjustMixin):
         await self.async_set_enabled(
             program_id, call.data.get(const.ATTR_ENABLED), schedule_id=schedule_id
         )
+
+    async def handle_set_schedule(self, call):
+        """Change when one schedule of a program starts (#1089)."""
+        program_id = str(call.data.get(const.ATTR_PROGRAM_ID))
+        schedule_id = str(call.data.get(const.ATTR_SCHEDULE_ID))
+        self._require_known_target(program_id, schedule_id=schedule_id)
+        changes = {
+            key: call.data.get(key)
+            for key in (
+                const.SCHEDULE_TIME,
+                const.SCHEDULE_EVENT,
+                const.SCHEDULE_OFFSET_MINUTES,
+                const.SCHEDULE_AZIMUTH,
+            )
+            if call.data.get(key) is not None
+        }
+        if const.SCHEDULE_TIME in changes and const.SCHEDULE_EVENT in changes:
+            raise ServiceValidationError("Give either a time or a sun event, not both")
+        if not changes:
+            raise ServiceValidationError(
+                "Give a time, a sun event, an offset or a bearing to change"
+            )
+        if const.SCHEDULE_TIME in changes:
+            changes[const.SCHEDULE_TIME] = clock_time(changes[const.SCHEDULE_TIME])
+        await self.async_set_schedule(program_id, schedule_id, changes)
 
     async def handle_pause_watering(self, call):
         """Close the open valves and hold the watering until it is resumed."""

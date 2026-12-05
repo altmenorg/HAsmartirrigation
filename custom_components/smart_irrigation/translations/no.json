@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "Endre starten på en tidsplan",
+      "description": "Endrer starten på en tidsplan i et program: et klokkeslett, eller en solhendelse med en forskyvning. Dager, værsjekker og resten beholdes, og tidsplanene settes opp igjen med en gang.",
+      "fields": {
+        "program_id": {
+          "name": "Program",
+          "description": "ID-en til programmet."
+        },
+        "schedule_id": {
+          "name": "Tidsplan",
+          "description": "ID-en til tidsplanen, slik den vises i programmet."
+        },
+        "time": {
+          "name": "Tid",
+          "description": "Start på dette klokkeslettet. Ikke sammen med en solhendelse."
+        },
+        "event": {
+          "name": "Solhendelse",
+          "description": "Følg solen i stedet for klokken. Ikke sammen med en tid."
+        },
+        "offset_minutes": {
+          "name": "Forskyvning",
+          "description": "Minutter etter solhendelsen, eller før den hvis negativ."
+        },
+        "azimuth": {
+          "name": "Solens asimut",
+          "description": "Med hendelsen asimut solens retning i grader fra nord."
+        }
+      }
+    },
     "stop_watering": {
       "name": "Stopp vanning",
       "description": "Stopp vanningen nå. Hver ventil Smart Irrigation har åpnet lukkes, hver sone godskrives for vannet den fikk, og programmene og sonene som fortsatt venter avsluttes. Med valgte soner stoppes bare de."

@@ -1114,6 +1114,9 @@ SERVICE_STOP_PROGRAM = "stop_program"
 SERVICE_SET_PROGRAM_ENABLED = "set_program_enabled"
 SERVICE_SET_STEP_ENABLED = "set_step_enabled"
 SERVICE_SET_SCHEDULE_ENABLED = "set_schedule_enabled"
+# Changes when a schedule of a program starts: a clock time, or a sun event
+# and an offset (#1089).
+SERVICE_SET_SCHEDULE = "set_schedule"
 ATTR_MODE = "mode"
 ATTR_STEP_ID = "step_id"
 ATTR_SCHEDULE_ID = "schedule_id"

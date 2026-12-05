@@ -115,6 +115,7 @@ from .watering_control import (
     RUN_PROGRAM_SCHEMA,
     SET_PROGRAM_ENABLED_SCHEMA,
     SET_SCHEDULE_ENABLED_SCHEMA,
+    SET_SCHEDULE_SCHEMA,
     SET_STEP_ENABLED_SCHEMA,
     STOP_PROGRAM_SCHEMA,
     SUSPEND_SCHEMA,
@@ -3044,6 +3045,12 @@ def register_services(hass: HomeAssistant):
         const.SERVICE_SET_SCHEDULE_ENABLED,
         coordinator.handle_set_schedule_enabled,
         schema=SET_SCHEDULE_ENABLED_SCHEMA,
+    )
+    hass.services.async_register(
+        const.DOMAIN,
+        const.SERVICE_SET_SCHEDULE,
+        coordinator.handle_set_schedule,
+        schema=SET_SCHEDULE_SCHEMA,
     )
     hass.services.async_register(
         const.DOMAIN,

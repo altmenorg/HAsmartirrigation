@@ -388,6 +388,36 @@
         }
       }
     },
+    "set_schedule": {
+      "name": "Start van een schema wijzigen",
+      "description": "Wijzigt de start van een schema van een programma: een kloktijd, of een zonsgebeurtenis met een verschuiving. Dagen, weercontroles en de rest blijven behouden, en de schema's worden meteen opnieuw ingesteld.",
+      "fields": {
+        "program_id": {
+          "name": "Programma",
+          "description": "De id van het programma."
+        },
+        "schedule_id": {
+          "name": "Schema",
+          "description": "De id van het schema, zoals in het programma getoond."
+        },
+        "time": {
+          "name": "Tijd",
+          "description": "Op dit tijdstip starten. Niet met een zonsgebeurtenis."
+        },
+        "event": {
+          "name": "Zonsgebeurtenis",
+          "description": "De zon volgen in plaats van de klok. Niet met een tijd."
+        },
+        "offset_minutes": {
+          "name": "Verschuiving",
+          "description": "Minuten na de zonsgebeurtenis, of ervoor als negatief."
+        },
+        "azimuth": {
+          "name": "Azimut van de zon",
+          "description": "Bij de gebeurtenis azimut de richting van de zon in graden vanaf het noorden."
+        }
+      }
+    },
     "stop_watering": {
       "name": "Bewatering stoppen",
       "description": "Stop de bewatering nu. Elke klep die Smart Irrigation opende wordt gesloten, elke zone krijgt het water bijgeschreven dat ze gaf, en de programma's en de zones die nog wachten worden beëindigd. Met gekozen zones worden alleen die gestopt."
