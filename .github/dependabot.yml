@@ -45,6 +45,20 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
+    ignore:
+      # For pip, increase-if-necessary still raises a ">=" minimum on every
+      # release. CI installs the newest version of these anyway, so such a PR
+      # changes nothing: they are left alone. Pinned ones ("==", mypy and the
+      # docs) are still kept current.
+      - dependency-name: "homeassistant"
+      - dependency-name: "pytest-homeassistant-custom-component"
+      - dependency-name: "ruff"
+      - dependency-name: "black"
+      - dependency-name: "isort"
+      - dependency-name: "pre-commit"
+      - dependency-name: "markdown"
+      - dependency-name: "requests"
+      - dependency-name: "python-dotenv"
 
   # Versions of the actions used in the GitHub workflows (e.g. deploy-pages).
   - package-ecosystem: "github-actions"
