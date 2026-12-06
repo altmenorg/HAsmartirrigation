@@ -43,7 +43,7 @@
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-prettier": "^5.5.7",
     "prettier": "3.8.4",
-    "rollup": "^4.68.9",
+    "rollup": "^4.69.3",
     "rollup-plugin-typescript2": "^0.37.0",
     "typescript": "^5.9.3",
     "vitest": "^4.1.12"
