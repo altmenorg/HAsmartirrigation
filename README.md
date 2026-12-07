@@ -53,7 +53,7 @@ It works out, zone by zone, how much water the plants lost to [evapotranspiratio
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/altmenorg/HAsmartirrigation/master/images/panel-zones.png" alt="The Zones page: each zone, where it stands and how long it would water" width="420">
-  <img src="https://raw.githubusercontent.com/altmenorg/HAsmartirrigation/master/images/panel-programs.png" alt="A program of the full controller: its steps and its schedules" width="420">
+  <img src="https://raw.githubusercontent.com/altmenorg/HAsmartirrigation/master/images/panel-programs.png" alt="A program drawn as a flow: what starts it, the weather check, its steps" width="420">
 </p>
 
 ## Installation
