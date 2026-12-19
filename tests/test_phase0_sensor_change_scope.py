@@ -30,7 +30,8 @@ def _mapping(mapping_id, entity):
 
 
 @pytest.mark.asyncio
-async def test_only_the_group_that_reads_the_sensor_is_updated():
+@pytest.mark.parametrize("last_entry", [None, [], {const.MAPPING_HUMIDITY: 60}])
+async def test_only_the_group_that_reads_the_sensor_is_updated(last_entry):
     coordinator = SmartIrrigationCoordinator.__new__(SmartIrrigationCoordinator)
     coordinator.hass = MagicMock()
     coordinator._debounced_update_cancel = {}
@@ -39,8 +40,10 @@ async def test_only_the_group_that_reads_the_sensor_is_updated():
     coordinator.store.async_get_config = AsyncMock(
         return_value={const.CONF_SENSOR_DEBOUNCE: 0}
     )
+    garden = _mapping(0, "sensor.garden")
+    garden[const.MAPPING_DATA_LAST_ENTRY] = last_entry
     coordinator.store.async_get_mappings = AsyncMock(
-        return_value=[_mapping(0, "sensor.garden"), _mapping(1, "sensor.greenhouse")]
+        return_value=[garden, _mapping(1, "sensor.greenhouse")]
     )
     coordinator.store.async_update_mapping = AsyncMock()
     coordinator._sensor_reading_to_metric = lambda key, val, state, obj: float(state)
@@ -52,4 +55,9 @@ async def test_only_the_group_that_reads_the_sensor_is_updated():
 
     await coordinator.async_sensor_state_changed(event)
 
+    changes = coordinator.store.async_update_mapping.await_args.args[1]
+    saved = changes[const.MAPPING_DATA_LAST_ENTRY]
+    assert saved[const.MAPPING_TEMPERATURE] == 21.5
+    if isinstance(last_entry, dict):
+        assert saved[const.MAPPING_HUMIDITY] == 60
     coordinator.async_continuous_update_for_mapping.assert_awaited_once_with(0)

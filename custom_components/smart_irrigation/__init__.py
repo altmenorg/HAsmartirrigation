@@ -1577,7 +1577,7 @@ class SmartIrrigationCoordinator(
                 )
                 # store the value in the last entry
                 data_last_entry = mapping.get(const.MAPPING_DATA_LAST_ENTRY)
-                if data_last_entry is None:
+                if not isinstance(data_last_entry, dict):
                     data_last_entry = {}
                 data_last_entry[key] = mapping_data[-1][key]
                 changes = {
