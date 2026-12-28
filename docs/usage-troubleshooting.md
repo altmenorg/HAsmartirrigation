@@ -11,6 +11,13 @@ The **Home** page answers first: it says whether the installation would ever wat
 - **Calculate only**: Smart Irrigation opens no valve. Your automation, blueprint or controller does, on the start event of the active [start trigger](configuration-general.md#start-triggers). With the trigger on **None**, nothing starts.
 - **Stop everything**: nothing is calculated or watered.
 
+## Sensor readings stopped updating after an upgrade
+
+Older installations may have saved the last reading as a list. The next valid
+sensor change replaces that list with a mapping and resumes recording readings.
+Check the latest reading on the Info page after the sensor changes. Readings
+missed before the update cannot be recovered.
+
 ## The diagnostics file
 
 To get help, a diagnostics file is the most useful thing to attach to an [issue](https://github.com/altmenorg/HAsmartirrigation/issues). In **Settings › Devices & services › Smart Irrigation** (or [this link](https://my.home-assistant.io/redirect/integration/?domain=smart_irrigation)), choose **Download diagnostics** in the three-dot menu. The storage file, `smart_irrigation.storage` in the `.storage` folder of your configuration, holds the same configuration.
