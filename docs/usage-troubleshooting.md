@@ -13,10 +13,11 @@ The **Home** page answers first: it says whether the installation would ever wat
 
 ## Sensor readings stopped updating after an upgrade
 
-Older installations may have saved the last reading as a list. The next valid
-sensor change replaces that list with a mapping and resumes recording readings.
-Check the latest reading on the Info page after the sensor changes. Readings
-missed before the update cannot be recovered.
+Installations that go back to 2024 may have saved the last reading in a form
+that made every sensor change fail, with `TypeError: list indices must be
+integers or slices, not str` in the log. Update to v2026.12.1 or later: it is
+repaired when Home Assistant starts, and readings are recorded again from the
+next sensor change. The readings missed before cannot be recovered.
 
 ## The diagnostics file
 

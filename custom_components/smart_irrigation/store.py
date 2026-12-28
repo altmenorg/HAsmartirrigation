@@ -619,6 +619,17 @@ def as_reading_list(value):
     return []
 
 
+def as_field_values(value):
+    """Return a sensor group's last values as the dict every reader expects.
+
+    Old installations stored a list here, and it was carried from one version
+    to the next. Writing a reading by its field name into it raised before the
+    reading was saved, so the group never took another one (#1099). A list
+    names no field: there is nothing in it to keep.
+    """
+    return value if isinstance(value, dict) else {}
+
+
 @attr.s(slots=True, frozen=True)
 class MappingEntry:
     """Mapping storage Entry."""
@@ -1531,9 +1542,11 @@ class SmartIrrigationStorage:
                         data_last_service_fetch=mapping.get(
                             MAPPING_DATA_LAST_SERVICE_FETCH, None
                         ),
-                        data_last_entry=mapping.get(MAPPING_DATA_LAST_ENTRY, {}),
-                        data_last_calculation=mapping.get(
-                            MAPPING_DATA_LAST_CALCULATION, {}
+                        data_last_entry=as_field_values(
+                            mapping.get(MAPPING_DATA_LAST_ENTRY)
+                        ),
+                        data_last_calculation=as_field_values(
+                            mapping.get(MAPPING_DATA_LAST_CALCULATION)
                         ),
                         greenhouse=mapping.get(
                             MAPPING_GREENHOUSE, CONF_DEFAULT_GREENHOUSE
@@ -1987,6 +2000,9 @@ class SmartIrrigationStorage:
             )
         if MAPPING_DATA in changes:
             changes[MAPPING_DATA] = as_reading_list(changes[MAPPING_DATA])
+        for field in (MAPPING_DATA_LAST_ENTRY, MAPPING_DATA_LAST_CALCULATION):
+            if field in changes:
+                changes[field] = as_field_values(changes[field])
         if old is not None:
             if old.data_last_entry is not None and len(old.data_last_entry) > 0:
                 if MAPPING_DATA_LAST_ENTRY not in changes:
